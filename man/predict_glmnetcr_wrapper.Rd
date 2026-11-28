@@ -7,7 +7,7 @@
 \alias{predict_class._glmnetcr}
 \alias{predict_classprob._glmnetcr}
 \alias{multi_predict._glmnetcr}
-\title{Predict wrappers for \code{glmnetcr}}
+\title{Prediction wrappers for \code{glmnetcr}}
 \usage{
 predict_glmnetcr_wrapper(
   object,
@@ -70,10 +70,14 @@ column per penalty value for class predictions.
 Both outputs mimic those of \code{\link[glmnetcr:predict.glmnetcr]{glmnetcr::predict.glmnetcr()}}.
 }
 \description{
-Select predictions at a specific penalty value or a vector of penalty values.
-For penalties between path values, linearly interpolate between the
-probability matrices at the neighboring steps. For penalties outside the path
-range, use the path endpoints.
+Predict \code{\link[glmnetcr:glmnetcr]{glmnetcr}} models from
+parsnip-standard arguments.
+}
+\details{
+For penalties between path values, predictions linearly interpolate
+between the probability matrices at neighboring steps; penalties outside
+the path range use the path endpoints. When \code{lambda = NULL}, \code{criteria}
+selects a step from the fitted path.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("glmnetcr")) withAutoprint(\{ # examplesIf}

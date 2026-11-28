@@ -18,8 +18,13 @@ An object of S3 class \code{ordfor} as returned by
 \code{\link[ordinalForest:ordfor]{ordinalForest::ordfor()}}.
 }
 \description{
-A wrapper is needed since they have a non-standard model interface that
-requires the data set and the column name (character string) for the outcome.
+Fit \code{\link[ordinalForest:ordfor]{ordfor}} models from
+parsnip-standard arguments.
+}
+\details{
+The wrapper appends the outcome \code{y} to the predictor data \code{x} and
+calls \code{\link[ordinalForest:ordfor]{ordinalForest::ordfor()}} with the outcome column name, as required
+by its non-standard interface.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("ordinalForest")) withAutoprint(\{ # examplesIf}

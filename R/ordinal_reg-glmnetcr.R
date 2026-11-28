@@ -1,26 +1,35 @@
-#' Predict wrappers for `glmnetcr`
+#' @name predict_glmnetcr_wrapper
 #'
-#' Select predictions at a specific penalty value or a vector of penalty values.
-#' For penalties between path values, linearly interpolate between the
-#' probability matrices at the neighboring steps. For penalties outside the path
-#' range, use the path endpoints.
+#' @title Prediction wrappers for `glmnetcr`
+#'
+#' @description Predict [`glmnetcr`][glmnetcr::glmnetcr] models from
+#'   parsnip-standard arguments.
+#'
 #' @param object A `glmnetcr` object.
 #' @param newx A predictor matrix.
 #' @param type Either `"class"` or `"prob"`.
 #' @param lambda A penalty value or vector at which to predict. If `NULL`, the
 #'   step minimizing `criteria` is used (single penalty only).
+#' @param penalty A numeric vector of penalty values. Overrides the default
+#'   penalty. If `NULL`, the regularization path stored in the model fit is
+#'   used.
 #' @param criteria The criterion by which to select `lambda` within the path
 #'   sequence. Defaults to `"bic"` for consistency with
 #'   [glmnetcr::predict.glmnetcr()]. (NB: This contrasts with
 #'   [predict_ordinalNet_wrapper()].)
-#' @keywords internal
+#'
+#' @details For penalties between path values, predictions linearly interpolate
+#'   between the probability matrices at neighboring steps; penalties outside
+#'   the path range use the path endpoints. When `lambda = NULL`, `criteria`
+#'   selects a step from the fitted path.
+#'
 #' @returns `predict_glmnetcr_wrapper()` returns a character vector of class
 #'   predictions or a matrix of class probabilities.
 #'   `multi_predict_glmnetcr_wrapper()` returns a numeric array with one slice
 #'   per penalty value for class probabilities, or a character matrix with one
 #'   column per penalty value for class predictions.
 #'   Both outputs mimic those of [glmnetcr::predict.glmnetcr()].
-
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("glmnetcr")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -81,9 +90,18 @@
 #'   type = "class",
 #'   lambda = c(.2, .02, .002)
 #' )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname predict_glmnetcr_wrapper
 #' @export
 predict_glmnetcr_wrapper <- function(
-    object, newx, type, lambda, criteria = c("bic", "aic")
+  object,
+  newx,
+  type,
+  lambda,
+  criteria = c("bic", "aic")
 ) {
   criteria <- match.arg(criteria)
 
@@ -104,14 +122,17 @@ predict_glmnetcr_wrapper <- function(
   if (type == "class") {
     res[, 1L]
   } else {
-    res[, , 1L]
+    res[,, 1L]
   }
 }
 
 #' @rdname predict_glmnetcr_wrapper
 #' @export
 multi_predict_glmnetcr_wrapper <- function(
-    object, newx, type, lambda
+  object,
+  newx,
+  type,
+  lambda
 ) {
   type <- match.arg(type, c("prob", "class"))
 
@@ -137,10 +158,10 @@ multi_predict_glmnetcr_wrapper <- function(
   # bracketing steps and rescaled to add to 1
   probs_at <- function(lam, idx) {
     if (length(idx) == 1L) {
-      pred$probs[, , idx]
+      pred$probs[,, idx]
     } else {
       w <- (lam - lams[idx[1L]]) / (lams[idx[2L]] - lams[idx[1L]])
-      probs <- (1 - w) * pred$probs[, , idx[1L]] + w * pred$probs[, , idx[2L]]
+      probs <- (1 - w) * pred$probs[,, idx[1L]] + w * pred$probs[,, idx[2L]]
       sweep(probs, 1L, rowSums(probs), "/")
     }
   }
@@ -151,7 +172,7 @@ multi_predict_glmnetcr_wrapper <- function(
   if (type == "prob") {
     res <- array(NA_real_, c(n, ncol(pred$probs), n_pen))
     for (k in seq_len(n_pen)) {
-      res[, , k] <- probs_at(lambda[k], s_idx[[k]])
+      res[,, k] <- probs_at(lambda[k], s_idx[[k]])
     }
     dimnames(res) <- list(NULL, colnames(pred$probs), NULL)
   } else {
@@ -194,21 +215,19 @@ multi_predict_glmnetcr_wrapper <- function(
 
 # S3 methods for parsnip's model_fit dispatch ----------------------------------
 
-#' @rdname predict_glmnetcr_wrapper
 #' @importFrom parsnip eval_args multi_predict
-#' @param penalty A numeric penalty value. Overrides the penalty stored in the
-#'   model specification.
+#' @rdname predict_glmnetcr_wrapper
 #' @export
 predict._glmnetcr <- function(
-    object,
-    new_data,
-    type = NULL,
-    opts = list(),
-    penalty = NULL,
-    multi = FALSE,
-    ...
+  object,
+  new_data,
+  type = NULL,
+  opts = list(),
+  penalty = NULL,
+  multi = FALSE,
+  ...
 ) {
-  if (is.null(penalty) && ! is.null(object$spec$args$penalty)) {
+  if (is.null(penalty) && !is.null(object$spec$args$penalty)) {
     penalty <- object$spec$args$penalty
   }
 
@@ -237,17 +256,14 @@ predict_classprob._glmnetcr <- function(object, new_data, ...) {
 # multi_predict methods --------------------------------------------------------
 
 #' @rdname predict_glmnetcr_wrapper
-#' @param penalty A numeric vector of penalty values. Overrides the default
-#'   penalty. If `NULL`, the regularization path stored in the model fit is
-#'   used.
 #' @export
 multi_predict._glmnetcr <- function(
-    object,
-    new_data,
-    type = NULL,
-    opts = list(),
-    penalty = NULL,
-    ...
+  object,
+  new_data,
+  type = NULL,
+  opts = list(),
+  penalty = NULL,
+  ...
 ) {
   type <- check_pred_type(object, type)
   check_spec_pred_type(object, type)
@@ -256,7 +272,7 @@ multi_predict._glmnetcr <- function(
   }
 
   if (is.null(penalty)) {
-    if (! is.null(object$spec$args$penalty)) {
+    if (!is.null(object$spec$args$penalty)) {
       penalty <- object$spec$args$penalty
     } else {
       penalty <- object$fit$lambda
@@ -296,7 +312,10 @@ multi_predict._glmnetcr <- function(
 
 multi_predict_classprob_glmnetcr <- function(object, newx, penalty) {
   probs <- multi_predict_glmnetcr_wrapper(
-    object, newx, type = "prob", lambda = penalty
+    object,
+    newx,
+    type = "prob",
+    lambda = penalty
   )
   lbls <- paste0(".pred_", dimnames(probs)[[2]])
   nested <- lapply(seq_len(nrow(newx)), function(i) {
@@ -308,7 +327,10 @@ multi_predict_classprob_glmnetcr <- function(object, newx, penalty) {
 
 multi_predict_class_glmnetcr <- function(object, newx, penalty, lvl) {
   classes <- multi_predict_glmnetcr_wrapper(
-    object, newx, type = "class", lambda = penalty
+    object,
+    newx,
+    type = "class",
+    lambda = penalty
   )
   nested <- lapply(seq_len(nrow(newx)), function(i) {
     tibble::tibble(

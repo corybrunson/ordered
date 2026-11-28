@@ -1,12 +1,9 @@
-#' Fit and prediction helpers for `rms` engines `lrm` and `orm`
+#' @name rms_orm_wrapper
 #'
-#' The `lrm` engine calls [rms::lrm()] directly, while the `orm` engine calls
-#' `rms_orm_wrapper()`. `rms::orm()` did not support case weights or `penalty`
-#' before version 7.0-0; the fit wrapper errs or warns informatively when either
-#' is requested from an older version. Both `rms::lrm()` and `rms::orm()` use
-#' [rms::predictrms()] internally, which does not accept tibble inputs;
-#' `predict_lrm_wrapper()` ensures that `newdata` is converted to a plain data
-#' frame before the S3 method is dispatched.
+#' @title Fit and prediction helpers for `rms` engines `lrm` and `orm`
+#'
+#' @description Fit and predict [`lrm`][rms::lrm] and [`orm`][rms::orm] models
+#'   from parsnip-standard arguments.
 #'
 #' @param formula The formula to pass.
 #' @param data The data frame to pass.
@@ -16,11 +13,19 @@
 #' @param newdata A data frame or tibble of predictors.
 #' @param type The prediction type, passed to the underlying method.
 #' @param ... Additional arguments passed to the underlying method.
-#' @keywords internal
+#'
+#' @details The `lrm` engine calls [rms::lrm()] directly, while the `orm` engine
+#'   calls `rms_orm_wrapper()`. `rms::orm()` did not support case weights or
+#'   `penalty` before version 7.0-0; the fit wrapper errors or warns when either
+#'   is requested from an older version. Both `rms::lrm()` and `rms::orm()` use
+#'   [rms::predictrms()] internally, which does not accept tibble inputs;
+#'   `predict_lrm_wrapper()` converts `newdata` to a plain data frame before the
+#'   S3 method is dispatched.
+#'
 #' @returns `rms_orm_wrapper()` returns an object of class `orm` as returned by
 #'   [rms::orm()]. `predict_lrm_wrapper()` returns the prediction result from
 #'   `object`.
-
+#'
 #' @examplesIf rlang::is_installed("rms (>= 7.0.0)") && rlang::is_installed("MASS")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -42,6 +47,11 @@
 #'   newdata = tibble::as_tibble(head(house_data, 3)),
 #'   type = "fitted.ind"
 #' )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname rms_orm_wrapper
 #' @export
 rms_orm_wrapper <- function(
   formula,
@@ -61,12 +71,12 @@ rms_orm_wrapper <- function(
   old_rms <- rms_ver < package_version("7.0-0")
   penalty <- dots$penalty
   zero_penalty <-
-    ! is.null(penalty) &&
+    !is.null(penalty) &&
     is.numeric(penalty) &&
     length(penalty) == 1L &&
     isTRUE(penalty == 0)
 
-  if (old_rms && ! is.null(weights)) {
+  if (old_rms && !is.null(weights)) {
     cli::cli_abort(
       c(
         paste0(
@@ -79,7 +89,7 @@ rms_orm_wrapper <- function(
     )
   }
 
-  if (old_rms && ! is.null(penalty) && ! zero_penalty) {
+  if (old_rms && !is.null(penalty) && !zero_penalty) {
     cli::cli_abort(
       c(
         paste0(
@@ -111,7 +121,7 @@ rms_orm_wrapper <- function(
   }
 
   args <- c(list(formula = formula, data = data), dots)
-  if (! is.null(weights)) {
+  if (!is.null(weights)) {
     args$weights <- weights
     dot_exprs$weights <- weights_expr
   }
@@ -122,7 +132,7 @@ rms_orm_wrapper <- function(
     "orm",
     formula = formula,
     data = rlang::sym("data"),
-    !!! dot_exprs,
+    !!!dot_exprs,
     .ns = "rms"
   )
 
