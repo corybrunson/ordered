@@ -1,9 +1,7 @@
-# Predict wrappers for `glmnetcr`
+# Prediction wrappers for `glmnetcr`
 
-Select predictions at a specific penalty value or a vector of penalty
-values. For penalties between path values, linearly interpolate between
-the probability matrices at the neighboring steps. For penalties outside
-the path range, use the path endpoints.
+Predict [`glmnetcr`](https://rdrr.io/pkg/glmnetcr/man/glmnetcr.html)
+models from parsnip-standard arguments.
 
 ## Usage
 
@@ -87,6 +85,13 @@ slice per penalty value for class probabilities, or a character matrix
 with one column per penalty value for class predictions. Both outputs
 mimic those of
 [`glmnetcr::predict.glmnetcr()`](https://rdrr.io/pkg/glmnetcr/man/predict.glmnetcr.html).
+
+## Details
+
+For penalties between path values, predictions linearly interpolate
+between the probability matrices at neighboring steps; penalties outside
+the path range use the path endpoints. When `lambda = NULL`, `criteria`
+selects a step from the fitted path.
 
 ## Examples
 

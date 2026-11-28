@@ -5,15 +5,9 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fit wrappers for VGAM — VGAM_vglm_wrapper"><meta name="description" content="These wrappers reorganize arguments into proper calls to VGAM::vglm() and
-VGAM::vgam(), which specialize to several families of ordinal regression
-models. The standardized argument values used by parsnip::ordinal_reg() and
-parsnip::gen_additive_mod() are matched and converted to the values native
-to VGAM within the wrappers."><meta property="og:description" content="These wrappers reorganize arguments into proper calls to VGAM::vglm() and
-VGAM::vgam(), which specialize to several families of ordinal regression
-models. The standardized argument values used by parsnip::ordinal_reg() and
-parsnip::gen_additive_mod() are matched and converted to the values native
-to VGAM within the wrappers."></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fit wrappers for VGAM — VGAM_vglm_wrapper"><meta name="description" content="Fit vglm and vgam models from
+parsnip-standard arguments."><meta property="og:description" content="Fit vglm and vgam models from
+parsnip-standard arguments."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -52,11 +46,8 @@ to VGAM within the wrappers."></head><body>
     </div>
 
     <div class="ref-description section level2">
-    <p>These wrappers reorganize arguments into proper calls to <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and
-<code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code>, which specialize to several families of ordinal regression
-models. The standardized argument values used by <code><a href="https://parsnip.tidymodels.org/reference/ordinal_reg.html" class="external-link">parsnip::ordinal_reg()</a></code> and
-<code><a href="https://parsnip.tidymodels.org/reference/gen_additive_mod.html" class="external-link">parsnip::gen_additive_mod()</a></code> are matched and converted to the values native
-to <code>VGAM</code> within the wrappers.</p>
+    <p>Fit <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">vglm</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">vgam</a></code> models from
+parsnip-standard arguments.</p>
     </div>
 
     <div class="section level2">
@@ -136,9 +127,11 @@ the standardized <code>threshold_structure</code> argument (see
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>The vector <code>values_ordinal_link_VGAM</code> extends the default <code>ordinal_link</code>
-options encoded in <code><a href="https://dials.tidymodels.org/reference/ordinal_link.html" class="external-link">dials::values_ordinal_link</a></code> to those accepted by
-<code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code>.</p>
+    <p>The wrappers match standardized argument values to native <code>VGAM</code>
+values before calling <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code>.</p>
+<p>The vector <code>values_ordinal_link_VGAM</code> extends the default
+<code>ordinal_link</code> options encoded in <code><a href="https://dials.tidymodels.org/reference/ordinal_link.html" class="external-link">dials::values_ordinal_link</a></code> to those
+accepted by <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code>.</p>
 <p>The vector <code>values_threshold_structure_VGAM</code> extends the default
 <code>threshold_structure</code> options encoded in
 <code><a href="https://dials.tidymodels.org/reference/threshold_structure.html" class="external-link">dials::values_threshold_structure</a></code> to those accepted by <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code>
@@ -146,14 +139,14 @@ and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link"
 <p><code>vgam</code> prediction with <code>s()</code> terms requires a VGAM version later than 1.1-9.
 ordered does not yet support the <code>sm.os()</code> and <code>sm.ps()</code> smoother terms
 available to <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code>, which <code>VGAM</code> recommends instead of <code>s()</code> for
-certain models; see <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code> (<code>WARNING</code> section).</p>
-<p>Note that <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code> treat the rows of <code>data</code>
-as the units of observation: Compressed <code>data</code> with one row per predictor
-set will be understood as having a multinomial-valued outcome; only
-expanded data with one row per case will be understood as having a
-single-valued ordinal outcome. (This divide cannot be bridged by passing a
-column of counts to the <code>weights</code> argument.) These wrappers require a
-single ordinal outcome column and therefore do not accept the convenient
+certain models; see <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code> ("WARNING" section).</p>
+<p>Note that <code><a href="https://rdrr.io/pkg/VGAM/man/vglm.html" class="external-link">VGAM::vglm()</a></code> and <code><a href="https://rdrr.io/pkg/VGAM/man/vgam.html" class="external-link">VGAM::vgam()</a></code> treat the rows of <code>data</code> as the
+units of observation: Compressed <code>data</code> with one row per predictor set will
+be understood as having a multinomial-valued outcome; only expanded data
+with one row per case will be understood as having a single-valued ordinal
+outcome. (This divide cannot be bridged by passing a column of counts to
+the <code>weights</code> argument.) These wrappers require a single ordinal outcome
+column and therefore do not accept the convenient
 <code>cbind(y1, y2, ...) ~ x1 + x2 + ...</code> encoding commonly used in <code>VGAM</code>.</p>
     </div>
 

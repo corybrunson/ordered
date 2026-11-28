@@ -1,10 +1,8 @@
-# Fit and predict wrappers for `ordinalNet`
+# Fit and prediction wrappers for `ordinalNet`
 
-The fit wrapper restructures case weights and reorganizes arguments into
-a call to
-[`ordinalNet::ordinalNet()`](https://rdrr.io/pkg/ordinalNet/man/ordinalNet.html).
-The prediction wrapper interpolates between fitted penalties to enable
-submodel prediction at specified penalties.
+Fit and predict
+[`ordinalNet`](https://rdrr.io/pkg/ordinalNet/man/ordinalNet.html)
+models from parsnip-standard arguments.
 
 ## Usage
 
@@ -123,6 +121,18 @@ An object of S3 class `ordinalNet` as returned by
 [`ordinalNet::ordinalNet()`](https://rdrr.io/pkg/ordinalNet/man/ordinalNet.html),
 or a vector or matrix of predictions as returned by
 [`ordinalNet::predict.ordinalNet`](https://rdrr.io/pkg/ordinalNet/man/predict.ordinalNet.html)`()`.
+
+## Details
+
+The fit wrapper matches standardized `family`, `link`, and
+`parallel_reg` values to native
+[`ordinalNet::ordinalNet()`](https://rdrr.io/pkg/ordinalNet/man/ordinalNet.html)
+arguments and restructures weighted outcomes as multinomial indicator
+matrices. The prediction wrappers interpolate between fitted penalties
+so that
+[`multi_predict()`](https://parsnip.tidymodels.org/reference/multi_predict.html)
+can evaluate arbitrary penalty values and use the path endpoints outside
+the fitted range.
 
 ## Examples
 

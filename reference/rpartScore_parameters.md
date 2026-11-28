@@ -1,7 +1,7 @@
 # Dials for `rpartScore` engine parameters
 
 These parameters are auxiliary to decision tree models that use the
-"rpartScore" engine. They correspond to tuning parameters that would be
+`rpartScore` engine. They correspond to tuning parameters that would be
 specified using `set_engine("rpartScore", ...)`.
 
 ## Usage
@@ -27,7 +27,7 @@ An object of S3 parent class `param` and primary class `qual_param`; see
 
 `split_func` and `prune_func` are dials for `split` and `prune`,
 respectively. See
-[`?rpartScore::rpartScore`](https://rdrr.io/pkg/rpartScore/man/rpartScore.html)
+[`rpartScore::rpartScore()`](https://rdrr.io/pkg/rpartScore/man/rpartScore.html)
 for more details on the original parameters. These parameters are
 engine-specific, not general to decision tree models, so are provided
 here rather than in `dials`.

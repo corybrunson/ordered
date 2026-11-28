@@ -23,7 +23,7 @@ Wrappers for Ordinal Classification Engines
   [`predict_lrm_wrapper()`](https://corybrunson.github.io/ordered/reference/rms_orm_wrapper.md)
   :
 
-  Fit and predict wrappers for `lrm` and `orm`
+  Fit and prediction helpers for `rms` engines `lrm` and `orm`
 
 - [`ordinalNet_wrapper()`](https://corybrunson.github.io/ordered/reference/ordinalNet_wrapper.md)
   [`predict_ordinalNet_wrapper()`](https://corybrunson.github.io/ordered/reference/ordinalNet_wrapper.md)
@@ -34,7 +34,7 @@ Wrappers for Ordinal Classification Engines
   [`predict_class(`*`<_ordinalNet>`*`)`](https://corybrunson.github.io/ordered/reference/ordinalNet_wrapper.md)
   :
 
-  Fit and predict wrappers for `ordinalNet`
+  Fit and prediction wrappers for `ordinalNet`
 
 - [`predict_glmnetcr_wrapper()`](https://corybrunson.github.io/ordered/reference/predict_glmnetcr_wrapper.md)
   [`multi_predict_glmnetcr_wrapper()`](https://corybrunson.github.io/ordered/reference/predict_glmnetcr_wrapper.md)
@@ -44,7 +44,7 @@ Wrappers for Ordinal Classification Engines
   [`multi_predict(`*`<_glmnetcr>`*`)`](https://corybrunson.github.io/ordered/reference/predict_glmnetcr_wrapper.md)
   :
 
-  Predict wrappers for `glmnetcr`
+  Prediction wrappers for `glmnetcr`
 
 - [`VGAM_vglm_wrapper()`](https://corybrunson.github.io/ordered/reference/VGAM_vglm_wrapper.md)
   [`VGAM_vgam_wrapper()`](https://corybrunson.github.io/ordered/reference/VGAM_vglm_wrapper.md)
@@ -76,7 +76,7 @@ Tunable Engine Parameters
 - [`values_ordinal_link_clm`](https://corybrunson.github.io/ordered/reference/clm_parameters.md)
   :
 
-  Dials for `ordinal` engine parameters
+  Dials for `clm` engine parameters
 
 - [`parallel_penalty_factor()`](https://corybrunson.github.io/ordered/reference/ordinalNet_parameters.md)
   :

@@ -1,10 +1,7 @@
 # Fit wrapper for `orf`
 
-The `orf` package uses a non-standard interface that requires the
-predictor matrix `X` and the outcome vector `Y` as separate arguments,
-with `Y` as a numeric vector. This wrapper converts the parsnip-standard
-data.frame (`X`) and factor (`Y`) to the required formats before calling
-[`orf::orf()`](https://rdrr.io/pkg/orf/man/orf.html).
+Fit [`orf`](https://rdrr.io/pkg/orf/man/orf.html) models from
+parsnip-standard arguments.
 
 ## Usage
 
@@ -30,6 +27,13 @@ orf_wrapper(X, Y, ...)
 
 An object of S3 class `orf` as returned by
 [`orf::orf()`](https://rdrr.io/pkg/orf/man/orf.html).
+
+## Details
+
+The wrapper converts predictor data `X` to a matrix and factor outcome
+`Y` to a numeric vector before calling
+[`orf::orf()`](https://rdrr.io/pkg/orf/man/orf.html), as required by its
+non-standard interface.
 
 ## Examples
 

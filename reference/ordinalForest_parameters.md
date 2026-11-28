@@ -1,7 +1,7 @@
 # Dials for `ordinalForest` engine parameters
 
 These parameters are auxiliary to random forest models that use the
-"ordinalForest" engine. They correspond to tuning parameters that would
+`ordinalForest` engine. They correspond to tuning parameters that would
 be specified using `set_engine("ordinalForest", ...)`.
 
 ## Usage
@@ -57,10 +57,11 @@ dial.
 
 These functions generate parameters for
 [`parsnip::rand_forest()`](https://parsnip.tidymodels.org/reference/rand_forest.html)
-models using the `"ordinalForest"` engine. See
-`?ordinalForest::ordfor()` for more details on the original parameters.
-These parameters are engine-specific, not general to decision tree
-models, so are provided here rather than in `dials`.
+models using the `ordinalForest` engine. See
+[`ordinalForest::ordfor()`](https://rdrr.io/pkg/ordinalForest/man/ordfor.html)
+for more details on the original parameters. These parameters are
+engine-specific, not general to decision tree models, so are provided
+here rather than in `dials`.
 
 - `naive_scores()`: Whether to construct only a "naive" ordinal forest
   using the scores \\1,2,3,\ldots\\ for the ordinal values; tunes
@@ -81,7 +82,7 @@ models, so are provided here rather than in `dials`.
 
 - `ord_metric()`: The performance function used to evaluate score
   set–specific forests; tunes `perffunction`. See also
-  [`?ordinalForest::perff`](https://rdrr.io/pkg/ordinalForest/man/perff.html).
+  [ordinalForest::perff](https://rdrr.io/pkg/ordinalForest/man/perff.html).
 
 ## See also
 

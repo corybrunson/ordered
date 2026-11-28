@@ -1,8 +1,7 @@
 # Fit wrapper for `rpartScore`
 
-A wrapper is used because the model interface requires the response
-variable to be numeric rather than ordered or factor; the wrapper edits
-the input `data` accordingly.
+Fit [`rpartScore`](https://rdrr.io/pkg/rpartScore/man/rpartScore.html)
+models from parsnip-standard arguments.
 
 ## Usage
 
@@ -28,6 +27,13 @@ rpartScore_wrapper(formula, data, ...)
 
 An object of S3 class `rpart` as returned by
 [`rpartScore::rpartScore()`](https://rdrr.io/pkg/rpartScore/man/rpartScore.html).
+
+## Details
+
+The wrapper converts an ordered or factor response in `data` to integer
+before calling
+[`rpartScore::rpartScore()`](https://rdrr.io/pkg/rpartScore/man/rpartScore.html),
+which requires a numeric response.
 
 ## Examples
 

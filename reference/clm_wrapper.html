@@ -5,13 +5,7 @@
       fontURL: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2"
     }
   };
-</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fit wrapper for ordinal::clm() — clm_wrapper"><meta name="description" content="Fit clm(), translating parallel_reg into the nominal formula. This is
-done here rather than in parsnip::translate() because the formula can only
-be split once data is known, and because the standard translation
-(make_form_call()) overwrites any location formula that translate() sets."><meta property="og:description" content="Fit clm(), translating parallel_reg into the nominal formula. This is
-done here rather than in parsnip::translate() because the formula can only
-be split once data is known, and because the standard translation
-(make_form_call()) overwrites any location formula that translate() sets."></head><body>
+</script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet"><script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet"><link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet"><script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Fit wrapper for ordinal::clm() — clm_wrapper"><meta name="description" content="Fit clm models from parsnip-standard arguments."><meta property="og:description" content="Fit clm models from parsnip-standard arguments."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -50,10 +44,7 @@ be split once data is known, and because the standard translation
     </div>
 
     <div class="ref-description section level2">
-    <p>Fit <code>clm()</code>, translating <code>parallel_reg</code> into the <code>nominal</code> formula. This is
-done here rather than in <code><a href="https://parsnip.tidymodels.org/reference/translate.html" class="external-link">parsnip::translate()</a></code> because the formula can only
-be split once <code>data</code> is known, and because the standard translation
-(<code>make_form_call()</code>) overwrites any location formula that <code><a href="https://parsnip.tidymodels.org/reference/translate.html" class="external-link">translate()</a></code> sets.</p>
+    <p>Fit <code><a href="https://rdrr.io/pkg/ordinal/man/clm.html" class="external-link">clm</a></code> models from parsnip-standard arguments.</p>
     </div>
 
     <div class="section level2">
@@ -91,6 +82,16 @@ be split once <code>data</code> is known, and because the standard translation
 thresholds. When <code>FALSE</code>, every predictor is moved to a <code>nominal</code> formula.</p></dd>
 
 
+<dt id="arg-link">link<a class="anchor" aria-label="anchor" href="#arg-link"></a></dt>
+<dd><p>A character string for the link function, translated to a native
+<code><a href="https://rdrr.io/pkg/ordinal/man/clm.html" class="external-link">ordinal::clm()</a></code> link.</p></dd>
+
+
+<dt id="arg-threshold">threshold<a class="anchor" aria-label="anchor" href="#arg-threshold"></a></dt>
+<dd><p>A character string for the threshold structure, translated
+to a native <code><a href="https://rdrr.io/pkg/ordinal/man/clm.html" class="external-link">ordinal::clm()</a></code> threshold.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments to pass.</p></dd>
 
@@ -102,6 +103,15 @@ thresholds. When <code>FALSE</code>, every predictor is moved to a <code>nominal
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>An object of class <code>clm</code> as returned by <code><a href="https://rdrr.io/pkg/ordinal/man/clm.html" class="external-link">ordinal::clm()</a></code>.</p>
+    </div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>Standardized <code>link</code> and <code>threshold</code> values are matched to native
+<code><a href="https://rdrr.io/pkg/ordinal/man/clm.html" class="external-link">ordinal::clm()</a></code> values. When <code>parallel_reg = FALSE</code>, every predictor is
+moved to the <code>nominal</code> formula. This is done here rather than in
+<code><a href="https://parsnip.tidymodels.org/reference/translate.html" class="external-link">parsnip::translate()</a></code> because the formula can only be split once <code>data</code> is
+known and because the standard translation (<code>make_form_call()</code>) overwrites
+any location formula that <code><a href="https://parsnip.tidymodels.org/reference/translate.html" class="external-link">translate()</a></code> sets.</p>
     </div>
 
     <div class="section level2">

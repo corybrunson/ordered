@@ -1,4 +1,4 @@
-# Dials for `ordinal` engine parameters
+# Dials for `clm` engine parameters
 
 The vector `values_ordinal_link_clm` extends the default `ordinal_link`
 options encoded in
@@ -19,8 +19,8 @@ An object of S3 parent class `param` and primary class `qual_param`; see
 
 ## Details
 
-The `threshold_structure` dial is defined in the dials package. See
-[`?dials::threshold_structure`](https://dials.tidymodels.org/reference/threshold_structure.html)
+The `threshold_structure` dial is defined in the `dials` package. See
+[`dials::threshold_structure()`](https://dials.tidymodels.org/reference/threshold_structure.html)
 for details.
 
 ## Examples

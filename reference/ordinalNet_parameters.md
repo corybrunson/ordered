@@ -1,7 +1,7 @@
 # Dials for `ordinalNet` engine parameters
 
 These parameters are auxiliary to ordinal regression models that use the
-"ordinalNet" engine. They correspond to tuning parameters that would be
+`ordinalNet` engine. They correspond to tuning parameters that would be
 specified using `set_engine("ordinalNet", ...)`.
 
 ## Usage
@@ -40,7 +40,8 @@ see
 
 These functions generate parameters for
 [`parsnip::ordinal_reg()`](https://parsnip.tidymodels.org/reference/ordinal_reg.html)
-models using the `"ordinalNet"` engine. See `?ordinalNet::ordinalNet()`
+models using the `ordinalNet` engine. See
+[`ordinalNet::ordinalNet()`](https://rdrr.io/pkg/ordinalNet/man/ordinalNet.html)
 for more details on the original parameters. These parameters are
 engine-specific, not general to ordinal regression models, so are
 provided here rather than in `dials`.

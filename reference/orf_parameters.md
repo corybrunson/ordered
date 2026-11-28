@@ -1,7 +1,7 @@
 # Dials for `orf` engine parameters
 
 These parameters are auxiliary to random forest models that use the
-"orf" engine. They correspond to tuning parameters that would be
+`orf` engine. They correspond to tuning parameters that would be
 specified using `set_engine("orf", ...)`.
 
 ## Usage
@@ -33,7 +33,7 @@ honesty_fraction(range = c(0.1, 0.9), trans = NULL)
 
 - values:
 
-  A logical vector of possible values. See `values_ord_metric`.
+  A logical vector of possible values.
 
 ## Value
 
@@ -47,7 +47,8 @@ and
 
 These functions generate parameters for
 [`parsnip::rand_forest()`](https://parsnip.tidymodels.org/reference/rand_forest.html)
-models using the `"orf"` engine. See `?orf::orf()` for more details on
+models using the `orf` engine. See
+[`orf::orf()`](https://rdrr.io/pkg/orf/man/orf.html) for more details on
 the original parameters. These parameters are engine-specific, not
 general to random forest models, so are provided here rather than in
 `dials`.

@@ -1,15 +1,8 @@
 # Fit wrappers for `VGAM`
 
-These wrappers reorganize arguments into proper calls to
-[`VGAM::vglm()`](https://rdrr.io/pkg/VGAM/man/vglm.html) and
-[`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html), which
-specialize to several families of ordinal regression models. The
-standardized argument values used by
-[`parsnip::ordinal_reg()`](https://parsnip.tidymodels.org/reference/ordinal_reg.html)
-and
-[`parsnip::gen_additive_mod()`](https://parsnip.tidymodels.org/reference/gen_additive_mod.html)
-are matched and converted to the values native to `VGAM` within the
-wrappers.
+Fit [`vglm`](https://rdrr.io/pkg/VGAM/man/vglm.html) and
+[`vgam`](https://rdrr.io/pkg/VGAM/man/vgam.html) models from
+parsnip-standard arguments.
 
 ## Usage
 
@@ -88,6 +81,10 @@ and [`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html).
 
 ## Details
 
+The wrappers match standardized argument values to native `VGAM` values
+before calling [`VGAM::vglm()`](https://rdrr.io/pkg/VGAM/man/vglm.html)
+and [`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html).
+
 The vector `values_ordinal_link_VGAM` extends the default `ordinal_link`
 options encoded in
 [`dials::values_ordinal_link`](https://dials.tidymodels.org/reference/ordinal_link.html)
@@ -107,7 +104,7 @@ to those accepted by
 terms available to
 [`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html), which `VGAM`
 recommends instead of `s()` for certain models; see
-[`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html) (`WARNING`
+[`VGAM::vgam()`](https://rdrr.io/pkg/VGAM/man/vgam.html) ("WARNING"
 section).
 
 Note that [`VGAM::vglm()`](https://rdrr.io/pkg/VGAM/man/vglm.html) and

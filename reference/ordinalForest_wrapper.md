@@ -1,8 +1,7 @@
 # Fit wrapper for `ordinalForest`
 
-A wrapper is needed since they have a non-standard model interface that
-requires the data set and the column name (character string) for the
-outcome.
+Fit [`ordfor`](https://rdrr.io/pkg/ordinalForest/man/ordfor.html) models
+from parsnip-standard arguments.
 
 ## Usage
 
@@ -28,6 +27,12 @@ ordinalForest_wrapper(x, y, ...)
 
 An object of S3 class `ordfor` as returned by
 [`ordinalForest::ordfor()`](https://rdrr.io/pkg/ordinalForest/man/ordfor.html).
+
+## Details
+
+The wrapper appends the outcome `y` to the predictor data `x` and calls
+[`ordinalForest::ordfor()`](https://rdrr.io/pkg/ordinalForest/man/ordfor.html)
+with the outcome column name, as required by its non-standard interface.
 
 ## Examples
 

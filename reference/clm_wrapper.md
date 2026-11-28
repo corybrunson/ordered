@@ -1,13 +1,7 @@
 # Fit wrapper for `ordinal::clm()`
 
-Fit `clm()`, translating `parallel_reg` into the `nominal` formula. This
-is done here rather than in
-[`parsnip::translate()`](https://parsnip.tidymodels.org/reference/translate.html)
-because the formula can only be split once `data` is known, and because
-the standard translation (`make_form_call()`) overwrites any location
-formula that
-[`translate()`](https://parsnip.tidymodels.org/reference/translate.html)
-sets.
+Fit [`clm`](https://rdrr.io/pkg/ordinal/man/clm.html) models from
+parsnip-standard arguments.
 
 ## Usage
 
@@ -43,6 +37,17 @@ clm_wrapper(
   Logical; whether predictor effects are shared across thresholds. When
   `FALSE`, every predictor is moved to a `nominal` formula.
 
+- link:
+
+  A character string for the link function, translated to a native
+  [`ordinal::clm()`](https://rdrr.io/pkg/ordinal/man/clm.html) link.
+
+- threshold:
+
+  A character string for the threshold structure, translated to a native
+  [`ordinal::clm()`](https://rdrr.io/pkg/ordinal/man/clm.html)
+  threshold.
+
 - ...:
 
   Additional arguments to pass.
@@ -55,6 +60,19 @@ clm_wrapper(
 
 An object of class `clm` as returned by
 [`ordinal::clm()`](https://rdrr.io/pkg/ordinal/man/clm.html).
+
+## Details
+
+Standardized `link` and `threshold` values are matched to native
+[`ordinal::clm()`](https://rdrr.io/pkg/ordinal/man/clm.html) values.
+When `parallel_reg = FALSE`, every predictor is moved to the `nominal`
+formula. This is done here rather than in
+[`parsnip::translate()`](https://parsnip.tidymodels.org/reference/translate.html)
+because the formula can only be split once `data` is known and because
+the standard translation (`make_form_call()`) overwrites any location
+formula that
+[`translate()`](https://parsnip.tidymodels.org/reference/translate.html)
+sets.
 
 ## Examples
 

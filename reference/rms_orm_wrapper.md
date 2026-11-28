@@ -1,14 +1,8 @@
-# Fit and predict wrappers for `lrm` and `orm`
+# Fit and prediction helpers for `rms` engines `lrm` and `orm`
 
-[`rms::orm()`](https://rdrr.io/pkg/rms/man/orm.html) did not support
-case weights or `penalty` before version 7.0-0. The fit wrapper errs or
-warns informatively when either is requested from an older version. Both
-[`rms::lrm()`](https://rdrr.io/pkg/rms/man/lrm.html) and
-[`rms::orm()`](https://rdrr.io/pkg/rms/man/orm.html) use
-[`rms::predictrms()`](https://rdrr.io/pkg/rms/man/predictrms.html)
-internally, which does not accept tibble inputs. The predict wrapper
-ensures that `newdata` is converted to a plain data frame before the S3
-method is dispatched.
+Fit and predict [`lrm`](https://rdrr.io/pkg/rms/man/lrm.html) and
+[`orm`](https://rdrr.io/pkg/rms/man/orm.html) models from
+parsnip-standard arguments.
 
 ## Usage
 
@@ -56,9 +50,22 @@ predict_lrm_wrapper(object, newdata, type, ...)
 
 `rms_orm_wrapper()` returns an object of class `orm` as returned by
 [`rms::orm()`](https://rdrr.io/pkg/rms/man/orm.html).
-`predict_lrm_wrapper()` returns the result of
-[`stats::predict()`](https://rdrr.io/r/stats/predict.html) dispatched on
-`object`.
+`predict_lrm_wrapper()` returns the prediction result from `object`.
+
+## Details
+
+The `lrm` engine calls
+[`rms::lrm()`](https://rdrr.io/pkg/rms/man/lrm.html) directly, while the
+`orm` engine calls `rms_orm_wrapper()`.
+[`rms::orm()`](https://rdrr.io/pkg/rms/man/orm.html) did not support
+case weights or `penalty` before version 7.0-0; the fit wrapper errors
+or warns when either is requested from an older version. Both
+[`rms::lrm()`](https://rdrr.io/pkg/rms/man/lrm.html) and
+[`rms::orm()`](https://rdrr.io/pkg/rms/man/orm.html) use
+[`rms::predictrms()`](https://rdrr.io/pkg/rms/man/predictrms.html)
+internally, which does not accept tibble inputs; `predict_lrm_wrapper()`
+converts `newdata` to a plain data frame before the S3 method is
+dispatched.
 
 ## Examples
 
