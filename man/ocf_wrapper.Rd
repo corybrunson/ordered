@@ -17,17 +17,19 @@ ocf_wrapper(X, Y, ...)
 An object of S3 class \code{ocf} as returned by \code{\link[ocf:ocf]{ocf::ocf()}}.
 }
 \description{
-The \code{ocf} package requires a predictor matrix \code{X} and an outcome vector \code{Y}
-as separate arguments, with \code{Y} coded as sequential integers. This wrapper
-converts the parsnip-standard matrix (\code{X}) and factor (\code{Y}) to the required
-formats before calling \code{\link[ocf:ocf]{ocf::ocf()}}. It also checks the balance parameter,
-which \code{ocf::ocf()} validates against a fixed value rather than the supplied
-one.
+Fit \code{\link[ocf:ocf]{ocf}} models from parsnip-standard arguments.
 }
 \details{
-NB: \code{ocf::ocf()} converts characters to factors and factors to integers, so
-for consistency with tidymodels conventions, \code{ocf} models are registered for
-one-hot encoding.
+The \code{ocf} package requires a predictor matrix \code{X} and an outcome
+vector \code{Y} as separate arguments, with \code{Y} coded as sequential integers.
+This wrapper converts the parsnip-standard matrix \code{X} and factor \code{Y} to
+the required formats before calling \code{\link[ocf:ocf]{ocf::ocf()}}. It also checks the
+balance parameter, which \code{ocf::ocf()} validates against a fixed value
+rather than the supplied one.
+
+Because \code{\link[ocf:ocf]{ocf::ocf()}} converts characters to factors and factors to
+integers, \code{ocf} models are registered for one-hot encoding to match
+tidymodels conventions.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("ocf")) withAutoprint(\{ # examplesIf}

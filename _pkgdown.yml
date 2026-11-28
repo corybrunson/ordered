@@ -33,3 +33,4 @@ reference:
   - '`rpartScore_parameters`'
   - '`ordinalForest_parameters`'
   - '`orf_parameters`'
+  - '`ocf_parameters`'

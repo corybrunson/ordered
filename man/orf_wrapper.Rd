@@ -17,10 +17,11 @@ orf_wrapper(X, Y, ...)
 An object of S3 class \code{orf} as returned by \code{\link[orf:orf]{orf::orf()}}.
 }
 \description{
-The \code{orf} package uses a non-standard interface that requires the predictor
-matrix \code{X} and the outcome vector \code{Y} as separate arguments, with \code{Y} as a
-numeric vector. This wrapper converts the parsnip-standard data.frame (\code{X})
-and factor (\code{Y}) to the required formats before calling \code{\link[orf:orf]{orf::orf()}}.
+Fit \code{\link[orf:orf]{orf}} models from parsnip-standard arguments.
+}
+\details{
+The wrapper converts predictor data \code{X} to a matrix and factor
+outcome \code{Y} to a numeric vector, the required formats for \code{\link[orf:orf]{orf::orf()}}.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("orf")) withAutoprint(\{ # examplesIf}

@@ -1,21 +1,26 @@
-#' Fit wrapper for `ocf`
+#' @name ocf_wrapper
 #'
-#' The `ocf` package requires a predictor matrix `X` and an outcome vector `Y`
-#' as separate arguments, with `Y` coded as sequential integers. This wrapper
-#' converts the parsnip-standard matrix (`X`) and factor (`Y`) to the required
-#' formats before calling [ocf::ocf()]. It also checks the balance parameter,
-#' which `ocf::ocf()` validates against a fixed value rather than the supplied
-#' one.
+#' @title Fit wrapper for `ocf`
 #'
-#' NB: `ocf::ocf()` converts characters to factors and factors to integers, so
-#' for consistency with tidymodels conventions, `ocf` models are registered for
-#' one-hot encoding.
+#' @description Fit [`ocf`][ocf::ocf] models from parsnip-standard arguments.
 #'
 #' @param X The predictor matrix.
 #' @param Y The outcome factor.
 #' @param ... Additional arguments to pass.
-#' @keywords internal
+#'
+#' @details The `ocf` package requires a predictor matrix `X` and an outcome
+#'   vector `Y` as separate arguments, with `Y` coded as sequential integers.
+#'   This wrapper converts the parsnip-standard matrix `X` and factor `Y` to
+#'   the required formats before calling [ocf::ocf()]. It also checks the
+#'   balance parameter, which `ocf::ocf()` validates against a fixed value
+#'   rather than the supplied one.
+#'
+#'   Because [ocf::ocf()] converts characters to factors and factors to
+#'   integers, `ocf` models are registered for one-hot encoding to match
+#'   tidymodels conventions.
+#'
 #' @returns An object of S3 class `ocf` as returned by [ocf::ocf()].
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("ocf")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -32,6 +37,11 @@
 #'   Y = house_data$Sat,
 #'   n.trees = 10
 #' )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname ocf_wrapper
 #' @export
 ocf_wrapper <- function(X, Y, ...) {
   rlang::check_installed("ocf")
@@ -58,8 +68,11 @@ ocf_wrapper <- function(X, Y, ...) {
 
   # execute call on modified inputs
   cl <- rlang::call2(
-    .fn = "ocf", .ns = "ocf",
-    Y = Y, X = X, !!! dots
+    .fn = "ocf",
+    .ns = "ocf",
+    Y = Y,
+    X = X,
+    !!! dots
   )
   rlang::eval_tidy(cl)
 }

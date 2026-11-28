@@ -51,7 +51,8 @@ test_that("model object", {
   )
 
   tidy_spec <- ordinal_reg(
-    ordinal_link = "probit", threshold_structure = "symmetric_median"
+    ordinal_link = "probit",
+    threshold_structure = "symmetric_median"
   ) |>
     set_engine("clm") |>
     set_mode("classification")
@@ -222,7 +223,8 @@ test_that("parallel regression argument handles logicals", {
 
   set.seed(seed)
   orig_fit <- ordinal::clm(
-    Sat ~ Infl + Cont, data = house_sub
+    Sat ~ Infl + Cont,
+    data = house_sub
   )
 
   tidy_fit$fit$call <- orig_fit$call <- NULL
@@ -237,7 +239,8 @@ test_that("parallel regression argument handles logicals", {
 
   set.seed(seed)
   orig_fit <- ordinal::clm(
-    Sat ~ 1, data = house_sub,
+    Sat ~ 1,
+    data = house_sub,
     nominal = ~ Infl + Cont
   )
 
@@ -256,7 +259,8 @@ test_that("parallel regression argument handles logicals", {
   set.seed(seed)
   suppressWarnings(
     orig_fit <- ordinal::clm(
-      Sat ~ 1, data = house_sub,
+      Sat ~ 1,
+      data = house_sub,
       # wrapper expands full interaction expressions into summands
       nominal = ~ Infl + Cont + Infl:Cont
     )

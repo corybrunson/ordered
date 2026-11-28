@@ -8,25 +8,34 @@ test_that("model object", {
   # replicate parsnip's formula preprocessing for a direct ocf call
   mod_frame <- model.frame(Sat ~ Infl + Type + Cont, data = house_sub)
   house_mat <- model.matrix(
-    attr(mod_frame, "terms"), mod_frame,
+    attr(mod_frame, "terms"),
+    mod_frame,
     contrasts.arg = lapply(Filter(is.factor, mod_frame[-1L]), contr_onehot)
   )
   house_mat <- house_mat[, colnames(house_mat) != "(Intercept)", drop = FALSE]
 
   set.seed(seed)
   orig_fit <- ocf::ocf(
-    as.numeric(model.response(mod_frame)), house_mat,
-    n.trees = 10, mtry = 4, min.node.size = 5,
-    replace = FALSE, sample.fraction = 0.5,
-    honesty = FALSE, inference = FALSE
+    as.numeric(model.response(mod_frame)),
+    house_mat,
+    n.trees = 10,
+    mtry = 4,
+    min.node.size = 5,
+    replace = FALSE,
+    sample.fraction = 0.5,
+    honesty = FALSE,
+    inference = FALSE
   )
 
   tidy_spec <- rand_forest() |>
     set_engine("ocf") |>
     set_mode("classification") |>
     set_args(
-      trees = 10, mtry = 4, min_n = 5,
-      sample.fraction = 0.5, honesty = FALSE
+      trees = 10,
+      mtry = 4,
+      min_n = 5,
+      sample.fraction = 0.5,
+      honesty = FALSE
     )
   set.seed(seed)
   tidy_fit <- fit(tidy_spec, Sat ~ Infl + Type + Cont, data = house_sub)
@@ -54,7 +63,8 @@ test_that("class prediction", {
 
   house_frame <- model.frame(Sat ~ Infl + Type + Cont, data = house_test)
   house_mat <- model.matrix(
-    attr(house_frame, "terms"), house_frame,
+    attr(house_frame, "terms"),
+    house_frame,
     contrasts.arg = lapply(Filter(is.factor, house_frame[-1L]), contr_onehot)
   )
   house_mat <- house_mat[, colnames(house_mat) != "(Intercept)", drop = FALSE]
@@ -85,7 +95,8 @@ test_that("probability prediction", {
 
   house_frame <- model.frame(Sat ~ Infl + Type + Cont, data = house_test)
   house_mat <- model.matrix(
-    attr(house_frame, "terms"), house_frame,
+    attr(house_frame, "terms"),
+    house_frame,
     contrasts.arg = lapply(Filter(is.factor, house_frame[-1L]), contr_onehot)
   )
   house_mat <- house_mat[, colnames(house_mat) != "(Intercept)", drop = FALSE]
@@ -136,8 +147,11 @@ test_that("arguments agree", {
     set_mode("classification") |>
     set_engine(
       "ocf",
-      sample.fraction = 0.7, honesty = TRUE, replace = TRUE,
-      alpha = 0.3, max.depth = 5
+      sample.fraction = 0.7,
+      honesty = TRUE,
+      replace = TRUE,
+      alpha = 0.3,
+      max.depth = 5
     )
   expect_snapshot(ocf_arg_spec |> translate())
 

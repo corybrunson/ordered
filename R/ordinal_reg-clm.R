@@ -1,18 +1,30 @@
-#' Fit wrapper for `ordinal::clm()`
+#' @name clm_wrapper
 #'
-#' Fit `clm()`, translating `parallel_reg` into the `nominal` formula. This is
-#' done here rather than in [parsnip::translate()] because the formula can only
-#' be split once `data` is known, and because the standard translation
-#' (`make_form_call()`) overwrites any location formula that `translate()` sets.
+#' @title Fit wrapper for `ordinal::clm()`
+#'
+#' @description Fit [`clm`][ordinal::clm] models from parsnip-standard arguments.
+#'
 #' @param formula The formula to pass.
 #' @param data The data frame to pass.
 #' @param weights An optional vector of case weights to pass.
 #' @param parallel_reg Logical; whether predictor effects are shared across
 #'   thresholds. When `FALSE`, every predictor is moved to a `nominal` formula.
+#' @param link A character string for the link function, translated to a native
+#'   [ordinal::clm()] link.
+#' @param threshold A character string for the threshold structure, translated
+#'   to a native [ordinal::clm()] threshold.
 #' @param ... Additional arguments to pass.
 #' @param call The execution environment of a currently running function.
-#' @keywords internal
+#'
+#' @details Standardized `link` and `threshold` values are matched to native
+#'   [ordinal::clm()] values. When `parallel_reg = FALSE`, every predictor is
+#'   moved to the `nominal` formula. This is done here rather than in
+#'   [parsnip::translate()] because the formula can only be split once `data` is
+#'   known and because the standard translation (`make_form_call()`) overwrites
+#'   any location formula that `translate()` sets.
+#'
 #' @returns An object of class `clm` as returned by [ordinal::clm()].
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("ordinal")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -34,6 +46,11 @@
 #'   Sat ~ Infl + Cont, data = house_data,
 #'   parallel_reg = FALSE
 #' ) )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname clm_wrapper
 #' @export
 clm_wrapper <- function(
   formula,
@@ -60,13 +77,13 @@ clm_wrapper <- function(
   }
 
   args <- c(formulas, list(data = data))
-  if (! is.null(weights)) {
+  if (!is.null(weights)) {
     args$weights <- weights
   }
-  if (! is.null(link)) {
+  if (!is.null(link)) {
     args$link <- match_ordinal_link_clm(link, call = call)
   }
-  if (! is.null(threshold)) {
+  if (!is.null(threshold)) {
     threshold <- switch(
       threshold,
       flexible = "flexible",
@@ -85,10 +102,10 @@ clm_wrapper <- function(
   # printing the fit shows the formulas and engine arguments that were used.
   res$call <- rlang::call2(
     "clm",
-    !!! formulas,
+    !!!formulas,
     data = rlang::sym("data"),
-    !!! arg_exprs,
-    !!! dot_exprs,
+    !!!arg_exprs,
+    !!!dot_exprs,
     .ns = "ordinal"
   )
 
@@ -96,7 +113,7 @@ clm_wrapper <- function(
 }
 
 match_ordinal_link_clm <- function(link, call = rlang::caller_env()) {
-  if (! is.character(link)) {
+  if (!is.character(link)) {
     return(link)
   }
   check_string(link, arg = "ordinal_link", call = call)
