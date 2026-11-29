@@ -1,10 +1,11 @@
-#' Dials for `ordinalNet` engine parameters
-#'
-#' These parameters are auxiliary to ordinal regression models that use the
-#' "ordinalNet" engine. They correspond to tuning parameters that would be
-#' specified using `set_engine("ordinalNet", ...)`.
-#'
 #' @name ordinalNet_parameters
+#'
+#' @title Dials for `ordinalNet` engine parameters
+#'
+#' @description These parameters are auxiliary to ordinal regression models that
+#'   use the `ordinalNet` engine. They correspond to tuning parameters that
+#'   would be specified using `set_engine("ordinalNet", ...)`.
+#'
 #' @param range A two-element vector holding the _defaults_ for the smallest and
 #'   largest possible values, respectively. If a transformation is specified,
 #'   these values should be in the _transformed units_.
@@ -14,7 +15,7 @@
 #'   no transformation, `NULL`.
 #'
 #' @details These functions generate parameters for [parsnip::ordinal_reg()]
-#'   models using the `"ordinalNet"` engine. See `?ordinalNet::ordinalNet()` for
+#'   models using the `ordinalNet` engine. See [ordinalNet::ordinalNet()] for
 #'   more details on the original parameters. These parameters are
 #'   engine-specific, not general to ordinal regression models, so are provided
 #'   here rather than in `dials`.
@@ -25,15 +26,18 @@
 #'
 #' @returns An object of S3 parent class `param` and primary class
 #'   `quant_param`; see [dials::new_quant_param()].
-#' @seealso [dials::penalty()]
+#'
 #' @examples
 #' parallel_penalty_factor()
 #'
-#' @export
+#' @seealso [dials::penalty()]
+NULL
+
 #' @rdname ordinalNet_parameters
+#' @export
 parallel_penalty_factor <- function(
-    range = c(-Inf, Inf),
-    trans = scales::transform_log10()
+  range = c(-Inf, Inf),
+  trans = scales::transform_log10()
 ) {
   dials::new_quant_param(
     type = "double",

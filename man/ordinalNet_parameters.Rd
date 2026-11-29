@@ -25,13 +25,13 @@ An object of S3 parent class \code{param} and primary class
 \code{quant_param}; see \code{\link[dials:new_quant_param]{dials::new_quant_param()}}.
 }
 \description{
-These parameters are auxiliary to ordinal regression models that use the
-"ordinalNet" engine. They correspond to tuning parameters that would be
-specified using \code{set_engine("ordinalNet", ...)}.
+These parameters are auxiliary to ordinal regression models that
+use the \code{ordinalNet} engine. They correspond to tuning parameters that
+would be specified using \code{set_engine("ordinalNet", ...)}.
 }
 \details{
 These functions generate parameters for \code{\link[parsnip:ordinal_reg]{parsnip::ordinal_reg()}}
-models using the \code{"ordinalNet"} engine. See \code{?ordinalNet::ordinalNet()} for
+models using the \code{ordinalNet} engine. See \code{\link[ordinalNet:ordinalNet]{ordinalNet::ordinalNet()}} for
 more details on the original parameters. These parameters are
 engine-specific, not general to ordinal regression models, so are provided
 here rather than in \code{dials}.

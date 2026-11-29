@@ -18,9 +18,13 @@ An object of S3 class \code{rpart} as returned by
 \code{\link[rpartScore:rpartScore]{rpartScore::rpartScore()}}.
 }
 \description{
-A wrapper is used because the model interface requires the response variable
-to be numeric rather than ordered or factor; the wrapper edits the input
-\code{data} accordingly.
+Fit \code{\link[rpartScore:rpartScore]{rpartScore}} models from
+parsnip-standard arguments.
+}
+\details{
+The wrapper converts an ordered or factor response in \code{data} to
+integer before calling \code{\link[rpartScore:rpartScore]{rpartScore::rpartScore()}}, which requires a
+numeric response.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("rpartScore")) withAutoprint(\{ # examplesIf}

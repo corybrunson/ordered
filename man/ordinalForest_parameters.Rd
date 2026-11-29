@@ -43,15 +43,16 @@ or \code{quant_param}; see \code{\link[dials:new_qual_param]{dials::new_qual_par
 [dials::new_quant_param().
 }
 \description{
-These parameters are auxiliary to random forest models that use the
-"ordinalForest" engine. They correspond to tuning parameters that would be
-specified using \code{set_engine("ordinalForest", ...)}.
+These parameters are auxiliary to random forest models that use
+the \code{ordinalForest} engine. They correspond to tuning parameters that
+would be specified using \code{set_engine("ordinalForest", ...)}.
 }
 \details{
-The vector \code{values_ord_metric} provides options to the \code{ord_metric} dial.
+The vector \code{values_ord_metric} provides options to the \code{ord_metric}
+dial.
 
 These functions generate parameters for \code{\link[parsnip:rand_forest]{parsnip::rand_forest()}}
-models using the \code{"ordinalForest"} engine. See \code{?ordinalForest::ordfor()}
+models using the \code{ordinalForest} engine. See \code{\link[ordinalForest:ordfor]{ordinalForest::ordfor()}}
 for more details on the original parameters. These parameters are
 engine-specific, not general to decision tree models, so are provided here
 rather than in \code{dials}.
@@ -68,7 +69,7 @@ forests; tunes \code{ntreeperdiv}.
 calculate the optimized score set; tunes \code{nbest}.
 \item \code{ord_metric()}: The performance function used to evaluate score
 set--specific forests; tunes \code{perffunction}. See also
-\code{?ordinalForest::perff}.
+\link[ordinalForest:perff]{ordinalForest::perff}.
 }
 }
 \examples{
@@ -79,6 +80,7 @@ num_score_trees()
 num_scores_best()
 values_ord_metric
 ord_metric()
+
 }
 \seealso{
 \code{\link[dials:trees]{dials::trees()}}

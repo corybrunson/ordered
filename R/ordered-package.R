@@ -1,11 +1,13 @@
-#' ordered: parsnip Engines for Ordinal Regression Models
+#' @name ordered-package
 #'
-#' ordered provides engines for ordinal regression models for the parsnip
-#' package. The models may have cumulative, sequential, or adjacent-category
-#' structure, and in future these may be disaggregated into separate model
-#' types. A vignette will provide thorough illustrations of ordered
-#' functionality. See below for examples of fitting ordinal regression models
-#' with ordered.
+#' @title ordered: parsnip Engines for Ordinal Regression Models
+#'
+#' @description ordered provides engines for ordinal regression models for the
+#'   parsnip package. Ordinal regression models may have cumulative, sequential,
+#'   or adjacent-category structure, and additional models include generalized
+#'   additive models, decision trees, and random forests. See the "Fitting and
+#'   Predicting with ordered" article for examples using all engines, and see
+#'   below for a sample of examples.
 #'
 #' @examples
 #' if (rlang::is_installed("MASS")) {

@@ -25,6 +25,12 @@ clm_wrapper(
 \item{parallel_reg}{Logical; whether predictor effects are shared across
 thresholds. When \code{FALSE}, every predictor is moved to a \code{nominal} formula.}
 
+\item{link}{A character string for the link function, translated to a native
+\code{\link[ordinal:clm]{ordinal::clm()}} link.}
+
+\item{threshold}{A character string for the threshold structure, translated
+to a native \code{\link[ordinal:clm]{ordinal::clm()}} threshold.}
+
 \item{...}{Additional arguments to pass.}
 
 \item{call}{The execution environment of a currently running function.}
@@ -33,10 +39,15 @@ thresholds. When \code{FALSE}, every predictor is moved to a \code{nominal} form
 An object of class \code{clm} as returned by \code{\link[ordinal:clm]{ordinal::clm()}}.
 }
 \description{
-Fit \code{clm()}, translating \code{parallel_reg} into the \code{nominal} formula. This is
-done here rather than in \code{\link[parsnip:translate]{parsnip::translate()}} because the formula can only
-be split once \code{data} is known, and because the standard translation
-(\code{make_form_call()}) overwrites any location formula that \code{translate()} sets.
+Fit \code{\link[ordinal:clm]{clm}} models from parsnip-standard arguments.
+}
+\details{
+Standardized \code{link} and \code{threshold} values are matched to native
+\code{\link[ordinal:clm]{ordinal::clm()}} values. When \code{parallel_reg = FALSE}, every predictor is
+moved to the \code{nominal} formula. This is done here rather than in
+\code{\link[parsnip:translate]{parsnip::translate()}} because the formula can only be split once \code{data} is
+known and because the standard translation (\code{make_form_call()}) overwrites
+any location formula that \code{translate()} sets.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("ordinal")) withAutoprint(\{ # examplesIf}

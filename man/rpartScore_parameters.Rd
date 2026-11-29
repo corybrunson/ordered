@@ -18,19 +18,20 @@ An object of S3 parent class \code{param} and primary class \code{qual_param};
 see \code{\link[dials:new_qual_param]{dials::new_qual_param()}}.
 }
 \description{
-These parameters are auxiliary to decision tree models that use the
-"rpartScore" engine. They correspond to tuning parameters that would be
+These parameters are auxiliary to decision tree models that use
+the \code{rpartScore} engine. They correspond to tuning parameters that would be
 specified using \code{set_engine("rpartScore", ...)}.
 }
 \details{
 \code{split_func} and \code{prune_func} are dials for \code{split} and \code{prune},
-respectively. See \code{?rpartScore::rpartScore} for more details on the
+respectively. See \code{\link[rpartScore:rpartScore]{rpartScore::rpartScore()}} for more details on the
 original parameters. These parameters are engine-specific, not general to
 decision tree models, so are provided here rather than in \code{dials}.
 }
 \examples{
 split_func()
 prune_func()
+
 }
 \seealso{
 \code{\link[dials:trees]{dials::trees()}}

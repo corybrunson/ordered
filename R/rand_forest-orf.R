@@ -1,14 +1,19 @@
-#' Fit wrapper for `orf`
+#' @name orf_wrapper
 #'
-#' The `orf` package uses a non-standard interface that requires the predictor
-#' matrix `X` and the outcome vector `Y` as separate arguments, with `Y` as a
-#' numeric vector. This wrapper converts the parsnip-standard data.frame (`X`)
-#' and factor (`Y`) to the required formats before calling [orf::orf()].
+#' @title Fit wrapper for `orf`
+#'
+#' @description Fit [`orf`][orf::orf] models from parsnip-standard arguments.
+#'
 #' @param X The predictor data (data.frame).
 #' @param Y The outcome factor.
 #' @param ... Additional arguments to pass.
-#' @keywords internal
+#'
+#' @details The wrapper converts predictor data `X` to a matrix and factor
+#'   outcome `Y` to a numeric vector before calling [orf::orf()], as required by
+#'   its non-standard interface.
+#'
 #' @returns An object of S3 class `orf` as returned by [orf::orf()].
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("orf")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -21,6 +26,11 @@
 #'   Y = house_data$Sat,
 #'   num.trees = 10
 #' ) )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname orf_wrapper
 #' @export
 orf_wrapper <- function(X, Y, ...) {
   rlang::check_installed("orf")
@@ -29,8 +39,11 @@ orf_wrapper <- function(X, Y, ...) {
 
   # execute call on modified inputs
   cl <- rlang::call2(
-    .fn = "orf", .ns = "orf",
-    X = X, Y = Y, ...
+    .fn = "orf",
+    .ns = "orf",
+    X = X,
+    Y = Y,
+    ...
   )
   rlang::eval_tidy(cl)
 }

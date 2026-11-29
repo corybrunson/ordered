@@ -3,7 +3,7 @@
 \name{clm_parameters}
 \alias{clm_parameters}
 \alias{values_ordinal_link_clm}
-\title{Dials for \code{ordinal} engine parameters}
+\title{Dials for \code{clm} engine parameters}
 \usage{
 values_ordinal_link_clm
 }
@@ -12,17 +12,18 @@ An object of S3 parent class \code{param} and primary class \code{qual_param};
 see \code{\link[dials:new_qual_param]{dials::new_qual_param()}}.
 }
 \description{
-The vector \code{values_ordinal_link_clm} extends the default \code{ordinal_link}
-options encoded in \code{\link[dials:values_ordinal_link]{dials::values_ordinal_link}} to those accepted by
-\code{\link[ordinal:clm]{ordinal::clm()}}.
+The vector \code{values_ordinal_link_clm} extends the default
+\code{ordinal_link} options encoded in \code{\link[dials:values_ordinal_link]{dials::values_ordinal_link}} to those
+accepted by \code{\link[ordinal:clm]{ordinal::clm()}}.
 }
 \details{
-The \code{threshold_structure} dial is defined in the \pkg{dials} package.
-See \code{?dials::threshold_structure} for details.
+The \code{threshold_structure} dial is defined in the
+\code{dials} package. See \code{\link[dials:threshold_structure]{dials::threshold_structure()}} for details.
 }
 \examples{
 values_ordinal_link_clm
 dials::ordinal_link(values = values_ordinal_link_clm)
 dials::threshold_structure(values = dials::values_threshold_structure)
+
 }
 \keyword{internal}

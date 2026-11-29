@@ -1,12 +1,11 @@
-#' Dials for `ordinalForest` engine parameters
-#'
-#' These parameters are auxiliary to random forest models that use the
-#' "ordinalForest" engine. They correspond to tuning parameters that would be
-#' specified using `set_engine("ordinalForest", ...)`.
-#'
-#' The vector `values_ord_metric` provides options to the `ord_metric` dial.
-#'
 #' @name ordinalForest_parameters
+#'
+#' @title Dials for `ordinalForest` engine parameters
+#'
+#' @description These parameters are auxiliary to random forest models that use
+#'   the `ordinalForest` engine. They correspond to tuning parameters that
+#'   would be specified using `set_engine("ordinalForest", ...)`.
+#'
 #' @param values A character string of possible values.
 #' @param range A two-element vector holding the _defaults_ for the smallest and
 #'   largest possible values, respectively. If a transformation is specified,
@@ -16,11 +15,14 @@
 #'   provided, the default is used which matches the units used in `range`. If
 #'   no transformation, `NULL`.
 #'
-#' @details These functions generate parameters for [parsnip::rand_forest()]
-#'   models using the `"ordinalForest"` engine. See `?ordinalForest::ordfor()`
-#'   for more details on the original parameters. These parameters are
-#'   engine-specific, not general to decision tree models, so are provided here
-#'   rather than in `dials`.
+#' @details The vector `values_ord_metric` provides options to the `ord_metric`
+#'   dial.
+#'
+#' These functions generate parameters for [parsnip::rand_forest()]
+#' models using the `ordinalForest` engine. See [ordinalForest::ordfor()]
+#' for more details on the original parameters. These parameters are
+#' engine-specific, not general to decision tree models, so are provided here
+#' rather than in `dials`.
 #'
 #' * `naive_scores()`: Whether to construct only a "naive" ordinal forest using
 #'   the scores \eqn{1,2,3,\ldots} for the ordinal values; tunes `naive`.
@@ -39,12 +41,12 @@
 #'
 #' * `ord_metric()`: The performance function used to evaluate score
 #'   set--specific forests; tunes `perffunction`. See also
-#'   `?ordinalForest::perff`.
+#'   [ordinalForest::perff].
 #'
 #' @returns An object of S3 parent class `param` and primary class `qual_param`
 #'   or `quant_param`; see [dials::new_qual_param()] and
 #'   [dials::new_quant_param().
-#' @seealso [dials::trees()]
+#'
 #' @examples
 #' naive_scores()
 #' num_scores()
@@ -53,9 +55,12 @@
 #' num_scores_best()
 #' values_ord_metric
 #' ord_metric()
+#'
+#' @seealso [dials::trees()]
+NULL
 
-#' @export
 #' @rdname ordinalForest_parameters
+#' @export
 naive_scores <- function(values = c(FALSE, TRUE)) {
   dials::new_qual_param(
     type = "logical",
@@ -65,8 +70,8 @@ naive_scores <- function(values = c(FALSE, TRUE)) {
   )
 }
 
-#' @export
 #' @rdname ordinalForest_parameters
+#' @export
 num_scores <- function(range = c(100L, 2000L), trans = NULL) {
   dials::new_quant_param(
     type = "integer",
