@@ -5,7 +5,7 @@
     Condition
       Error:
       ! `odds_link` cannot be "continuation_ratio" for the "ordinalgmifs" engine.
-      i Its native "ForwardCR" and "BackwardCR" models use stopping ratios.
+      i Its native "ForwardCR" and "BackwardCR" models correspond to stopping ratio models in other engines.
       i Use `odds_link` = "stopping_ratio" with `reverse` = `FALSE` or `TRUE`.
 
 ---
@@ -15,7 +15,7 @@
     Condition
       Error:
       ! `odds_link` cannot be "continuation_ratio" for the "ordinalgmifs" engine.
-      i Its native "ForwardCR" and "BackwardCR" models use stopping ratios.
+      i Its native "ForwardCR" and "BackwardCR" models correspond to stopping ratio models in other engines.
       i Use `odds_link` = "stopping_ratio" with `reverse` = `FALSE` or `TRUE`.
 
 ---
@@ -41,8 +41,23 @@
     Code
       match_odds_link_ordinalgmifs("stopping_ratio", reverse = NA)
     Condition
-      Error:
-      ! `reverse` must be `TRUE` or `FALSE`.
+      Error in `if (reverse) ...`:
+      ! missing value where TRUE/FALSE needed
+
+# interfaces agree
+
+    Code
+      f_fit <- fit(spec, y ~ ., data = ex$data)
+    Condition
+      Warning:
+      `x` predictors "x1" and "x2" also appear in `formula`.
+      i They were removed from `x` and kept unpenalized.
+    Code
+      xy_fit <- fit_xy(spec, x = ex$data[, -1], y = ex$data$y)
+    Condition
+      Warning:
+      `x` predictors "x1" and "x2" also appear in `formula`.
+      i They were removed from `x` and kept unpenalized.
 
 # translation
 

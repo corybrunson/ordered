@@ -40,10 +40,10 @@ get_ordinalgmifs_ex <- function() {
     ),
     x1 = rnorm(36),
     x2 = rnorm(36),
+    x3 = rnorm(36),
     z = rnorm(36)
   )
-  x <- as.matrix(d[, c("x1", "x2"), drop = FALSE])
+  x <- as.matrix(d[, c("x1", "x2", "x3"), drop = FALSE])
   rownames(x) <- NULL
   list(data = d, x = x)
-
 }

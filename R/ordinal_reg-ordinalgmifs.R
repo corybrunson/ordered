@@ -1,47 +1,82 @@
-#' Fit wrappers for `ordinalgmifs`
+#' @name ordinalgmifs_wrapper
 #'
-#' These wrappers reorganize arguments into calls to
-#' [ordinalgmifs::ordinalgmifs()] and [ordinalgmifs::predict.ordinalgmifs()].
+#' @title Fit and prediction wrappers for `ordinalgmifs`
 #'
-#' The fit wrapper matches standardized argument values used by
-#' `parsnip::ordinal_reg()` to values native to `ordinalgmifs` within the
-#' wrappers. It also stores options required for prediction that cannot be
-#' accepted by [parsnip::predict.model_fit()].
-#'
-#' **NB:** Some combinations of `probability.model` and `link` are rejected,
-#' while others warn and continue using the link supported by `ordinalgmifs`;
-#' these wrappers do not validate model and link compatibility in advance.
-#'
-#' **NB:** The continuation ratio model family in `ordinalgmifs` corresponds to
-#' the stopping ratio family in `VGAM` and in `ordinalNet`. Accordingly, while
-#' the wrapper preserves behavior for the native valuses `"ForwardCR"` and
-#' `"BackwardCR"`, it converts the [parsnip::ordinal_reg()] value
-#' `"stopping_ratio"` to one of these (depending on `reverse`) and errs when
-#' `"continuation_ratio"` is passed. `reverse` itself is non-native and errs in
-#' combination with any other family.
+#' @description Fit and predict [`ordinalgmifs`][ordinalgmifs::ordinalgmifs]
+#'   models from parsnip-standard arguments.
 #'
 #' @param formula The formula to pass.
 #' @param data The data frame to pass.
 #' @param x Penalized predictors. `NULL`, a character vector of column names in
-#'   `data`, or a matrix or data frame with column names.
-#' @param probability.model The odds link function; either a standardized dial
+#'   `data`, or a matrix or data frame with column names. Factor and character
+#'   columns are expanded to full sets of indicator columns before fitting;
+#'   their generated names are used internally and reused at prediction.
+#' @param probability.model The odds-link family; either a standardized dial
 #'   value (`"cumulative_link"`, `"adjacent_categories"`, `"stopping_ratio"`,
 #'   `"stereotype"`) or an `ordinalgmifs` native value (`"Cumulative"`,
 #'   `"AdjCategory"`, `"ForwardCR"`, `"BackwardCR"`, `"Stereotype"`).
-#' @param link The ordinal link function; either a standardized dial value
-#'   (e.g. `"logistic"`, `"cloglog"`) or an `ordinalgmifs` native value (e.g.
-#'   `"logit"`, `"cloglog"`).
+#' @param link The ordinal link function; either a standardized dial value (e.g.
+#'   `"logistic"`, `"probit"`, `"cloglog"`, `"loge"`) or an `ordinalgmifs`
+#'   native value (e.g. `"logit"`, `"probit"`, `"cloglog"`, `"loge"`).
 #' @param reverse Logical; whether to use the backward rather than forward
 #'   stopping-ratio model. Only compatible with `odds_link = "stopping_ratio"`
 #'   and with the `probability.model` values `"ForwardCR"` and `"BackwardCR"`.
 #' @param ... Additional arguments to pass to [ordinalgmifs::ordinalgmifs()] or
 #'   [ordinalgmifs::predict.ordinalgmifs()].
 #' @param model.select The model selection rule used during prediction.
-#' @param call The calling environment.
-#' @returns `ordinalgmifs_wrapper()` returns an object of class `ordinalgmifs`.
+#' @param object A fitted `ordinalgmifs` object.
+#' @param newdata A data frame of predictors.
+#' @param call The execution environment of a currently running function.
+#'
+#' @details The fit wrapper matches standardized `ordinal_link`, `odds_link`,
+#'   and `reverse` values to native [ordinalgmifs::ordinalgmifs()] arguments and
+#'   stores the penalized predictor names, prediction formula, and other
+#'   properties The prediction wrapper restores these properties and delegates
+#'   to [ordinalgmifs::predict.ordinalgmifs()] via `stats::predict()`.
+#'
+#'   Predictors in both `formula` and `x` are removed from `x` with a warning.
+#'   If `x` is a single penalized column, a constant-zero column is added to
+#'   prevent a native `ordinalgmifs()` error; its name is stored and reused at
+#'   prediction.
+#'
+#'   Some combinations of `probability.model` and `link` are rejected, while
+#'   others warn and continue with the link supported by `ordinalgmifs`; these
+#'   wrappers do not validate model and link compatibility in advance.
+#'
+#'   The continuation-ratio family in `ordinalgmifs` corresponds to the
+#'   stopping-ratio family in `VGAM` and `ordinalNet`. The wrapper preserves the
+#'   native `"ForwardCR"` and `"BackwardCR"` values, converts the
+#'   [parsnip::ordinal_reg()] value `"stopping_ratio"` to one of them based on
+#'   `reverse`, and rejects `"continuation_ratio"`. `reverse` is non-native and
+#'   errs with any other odds link.
+#'
+#' @returns `ordinalgmifs_wrapper()` returns an object of class `ordinalgmifs`
+#'   as returned by [ordinalgmifs::ordinalgmifs()].
 #'   `predict_ordinalgmifs_wrapper()` returns a list with predicted class
 #'   probabilities and classes.
+#'
+#' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("ordinalgmifs")
+#' house_data <-
+#'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
+#' set.seed(34091)
+#' ho <- sample(nrow(house_data), nrow(house_data) / 100)
+#' house_train <- house_data[-ho, , drop = FALSE]
+#' house_test <- house_data[ho, , drop = FALSE]
+#' # fit wrapper
+#' ( fit <- ordinalgmifs_wrapper(
+#'   Sat ~ Cont,
+#'   data = house_train,
+#'   x = c("Type", "Infl"),
+#'   probability.model = "stereotype",
+#'   epsilon = .05
+#' ) )
+#' # predict wrapper
+#' predict_ordinalgmifs_wrapper(fit, house_test)
+#'
 #' @keywords internal
+NULL
+
+#' @rdname ordinalgmifs_wrapper
 #' @export
 ordinalgmifs_wrapper <- function(
   formula,
@@ -59,9 +94,33 @@ ordinalgmifs_wrapper <- function(
     match_odds_link_ordinalgmifs(probability.model, reverse, call = call)
   link <- match_ordinal_link_ordinalgmifs(link, call = call)
 
-  penalized <- ordinalgmifs_x_names(x, data)
-  split <- ordinalgmifs_formula_split(formula, data, penalized)
-  x_matrix <- ordinalgmifs_x_matrix(x, data)
+  labels <- attr(stats::terms(formula, data = data), "term.labels")
+  x_terms <- ordinalgmifs_x_names(x, data, call = call)
+  overlap <- intersect(labels, x_terms)
+  if (length(overlap) > 0L) {
+    cli::cli_warn(
+      c(
+        "{.arg x} predictors {.val {overlap}} also appear in {.arg formula}.",
+        "i" = "They were removed from {.arg x} and kept unpenalized."
+      ),
+      call = call
+    )
+    x <- ordinalgmifs_x_remove(x, overlap)
+  }
+
+  translated <- ordinalgmifs_x_translate(x, data, call = call)
+  x_matrix <- translated$matrix
+
+  # prevent native "non-conformable arguments" error due to single-column `x`
+  x_zero <- NULL
+  if (! is.null(x_matrix) && ncol(x_matrix) == 1L) {
+    used <- c(names(data), labels, x_terms, colnames(x_matrix))
+    x_zero <- utils::tail(make.unique(c(used, ".zero")), 1L)
+    x_matrix <- cbind(x_matrix, 0)
+    colnames(x_matrix) <- c(colnames(translated$matrix), x_zero)
+  }
+
+  split <- ordinalgmifs_formula_split(formula, data)
 
   cl <- rlang::call2(
     .fn = "ordinalgmifs",
@@ -74,9 +133,15 @@ ordinalgmifs_wrapper <- function(
     ...
   )
   fit <- rlang::eval_tidy(cl)
-  fit$.ordered_x_names <- penalized
+
+  # relay metadata to `predict()` method
+  fit$.ordered_x_names <- colnames(translated$matrix)
+  fit$.ordered_x_terms <- translated$terms
+  fit$.ordered_x_levels <- translated$levels
+  fit$.ordered_x_zero <- x_zero
   fit$.ordered_neww <- split$neww
   fit$.ordered_model_select <- model.select
+
   fit
 }
 
@@ -93,16 +158,16 @@ predict_ordinalgmifs_wrapper <- function(object, newdata, ...) {
     model.select <- object$.ordered_model_select
   }
 
-  penalized <- object$.ordered_x_names
-  x_matrix <- if (length(penalized) == 0L) {
-    NULL
-  } else {
-    as.matrix(newdata[, penalized, drop = FALSE])
-  }
-  if (!is.null(x_matrix)) {
-    rownames(x_matrix) <- NULL
-  }
-  unpenalized <- newdata[, setdiff(names(newdata), penalized), drop = FALSE]
+  x_matrix <- ordinalgmifs_x_matrix(object, newdata)
+  excluded <- intersect(
+    c(
+      object$.ordered_x_terms,
+      object$.ordered_x_names,
+      object$.ordered_x_zero
+    ),
+    names(newdata)
+  )
+  unpenalized <- newdata[, setdiff(names(newdata), excluded), drop = FALSE]
 
   cl <- rlang::call2(
     .fn = "predict",
@@ -112,26 +177,20 @@ predict_ordinalgmifs_wrapper <- function(object, newdata, ...) {
     newdata = unpenalized,
     newx = x_matrix,
     model.select = model.select,
-    !!!dots
+    !!! dots
   )
   rlang::eval_tidy(cl)
 }
 
 match_odds_link_ordinalgmifs <- function(
-  x,
+  prob.model,
   reverse = FALSE,
   call = rlang::caller_env()
 ) {
-  if (length(x) != 1L || !is.character(x) || is.na(x)) {
-    cli::cli_abort(
-      "{.arg probability.model} must be a single character value.",
-      call = call
-    )
-  }
-  if (length(reverse) != 1L || !is.logical(reverse) || is.na(reverse)) {
-    cli::cli_abort("{.arg reverse} must be `TRUE` or `FALSE`.", call = call)
-  }
-  if (x == "continuation_ratio") {
+  check_string(prob.model, arg = "probability.model", call = call)
+  check_logical(reverse, arg = "reverse", call = call)
+
+  if (prob.model == "continuation_ratio") {
     cli::cli_abort(
       c(
         paste0(
@@ -139,8 +198,8 @@ match_odds_link_ordinalgmifs <- function(
           "{.val ordinalgmifs} engine."
         ),
         "i" = paste0(
-          "Its native {.val ForwardCR} and {.val BackwardCR} models use ",
-          "stopping ratios."
+          "Its native {.val ForwardCR} and {.val BackwardCR} models ",
+          "correspond to stopping ratio models in other engines."
         ),
         "i" = paste0(
           "Use {.arg odds_link} = {.val stopping_ratio} with ",
@@ -150,14 +209,13 @@ match_odds_link_ordinalgmifs <- function(
       call = call
     )
   }
-  if (x == "stopping_ratio" && !reverse) {
-    return("ForwardCR")
+  if (prob.model == "stopping_ratio") {
+    if (reverse) return("BackwardCR") else return("ForwardCR")
   }
   if (reverse) {
-    if (x %in% c("stopping_ratio", "ForwardCR")) {
+    if (prob.model == "ForwardCR") {
       return("BackwardCR")
-    }
-    if (x == "BackwardCR") {
+    } else if (prob.model == "BackwardCR") {
       return("ForwardCR")
     }
     cli::cli_abort(
@@ -177,23 +235,18 @@ match_odds_link_ordinalgmifs <- function(
     adjacent_categories = "AdjCategory",
     stereotype = "Stereotype"
   )
-  if (x %in% names(values)) values[[x]] else x
+  if (prob.model %in% names(values)) values[[prob.model]] else prob.model
 }
 
-match_ordinal_link_ordinalgmifs <- function(x, call = rlang::caller_env()) {
-  if (length(x) != 1L || !is.character(x) || is.na(x)) {
-    cli::cli_abort(
-      "{.arg link} must be a single character value.",
-      call = call
-    )
-  }
+match_ordinal_link_ordinalgmifs <- function(link, call = rlang::caller_env()) {
+  check_string(link, arg = "link", call = call)
   values <- c(
     logistic = "logit",
     probit = "probit",
     cloglog = "cloglog",
     loge = "loge"
   )
-  if (x %in% names(values)) values[[x]] else x
+  if (link %in% names(values)) values[[link]] else link
 }
 
 # resolve predictor names from `x` input
@@ -224,30 +277,162 @@ ordinalgmifs_x_names <- function(x, data, call = rlang::caller_env()) {
   )
 }
 
-# assemble row-unnamed penalized predictor matrix
-ordinalgmifs_x_matrix <- function(x, data) {
-  res <- if (is.null(x)) {
-    NULL
-  } else if (is.character(x)) {
-    as.matrix(data[, x, drop = FALSE])
+# remove predictors that are also present in the unpenalized formula
+ordinalgmifs_x_remove <- function(x, terms) {
+  if (is.character(x)) {
+    return(setdiff(x, terms))
+  }
+  keep <- setdiff(colnames(x), terms)
+  x[, keep, drop = FALSE]
+}
+
+# append a constant-zero penalized predictor when needed
+ordinalgmifs_x_add_zero <- function(x, zero) {
+  if (is.null(zero)) {
+    return(x)
+  }
+  pad <- matrix(
+    0,
+    nrow = nrow(x),
+    ncol = 1L,
+    dimnames = list(NULL, zero)
+  )
+  cbind(x, pad)
+}
+
+# translate factor/character predictors into a numeric matrix
+ordinalgmifs_x_translate <- function(x, data, call = rlang::caller_env()) {
+  terms <- ordinalgmifs_x_names(x, data, call = call)
+  if (length(terms) == 0L) {
+    return(list(
+      terms = terms,
+      levels = list(),
+      matrix = NULL
+    ))
+  }
+  selected <- if (is.character(x)) {
+    data[, terms, drop = FALSE]
   } else {
-    as.matrix(x)
+    as.data.frame(x, stringsAsFactors = FALSE)
   }
-  if (!is.null(res)) {
+  categorical <- vapply(
+    selected,
+    function(column) is.factor(column) || is.character(column),
+    logical(1)
+  )
+  levels <- lapply(selected[categorical], function(column) {
+    if (is.factor(column)) levels(column) else sort(unique(column))
+  })
+  blocks <- vector("list", length(terms))
+  column_names <- character()
+  for (i in seq_along(terms)) {
+    term <- terms[[i]]
+    column <- selected[[term]]
+    if (is.factor(column) || is.character(column)) {
+      values <- as.character(column)
+      if (anyNA(values)) {
+        cli::cli_abort(
+          "Column {.val {term}} in {.arg x} has missing values.",
+          call = call
+        )
+      }
+      lvls <- levels[[term]]
+      block <- stats::model.matrix(
+        ~ 0 + .x,
+        data = data.frame(.x = factor(values, levels = lvls))
+      )
+      names_i <- paste0(term, lvls)
+    } else {
+      block <- as.matrix(column)
+      names_i <- term
+    }
+    colnames(block) <- names_i
+    blocks[[i]] <- block
+    column_names <- c(column_names, names_i)
+  }
+  if (anyDuplicated(column_names)) {
+    cli::cli_abort(
+      "Translated {.arg x} column names must be unique.",
+      call = call
+    )
+  }
+  res <- do.call(cbind, blocks)
+  rownames(res) <- NULL
+  colnames(res) <- column_names
+  list(
+    terms = terms,
+    levels = levels,
+    matrix = res
+  )
+}
+
+# rebuild the penalized predictor matrix from a fitted object
+ordinalgmifs_x_matrix <- function(object, newdata, call = rlang::caller_env()) {
+  penalized <- object$.ordered_x_names
+  zero <- object$.ordered_x_zero
+  if (length(penalized) == 0L && is.null(zero)) {
+    return(NULL)
+  }
+
+  terms <- object$.ordered_x_terms
+  if (is.null(terms)) {
+    res <- as.matrix(newdata[, penalized, drop = FALSE])
+    res <- ordinalgmifs_x_add_zero(res, zero)
     rownames(res) <- NULL
+    return(res)
   }
+
+  missing <- setdiff(terms, names(newdata))
+  if (length(missing) > 0L) {
+    cli::cli_abort(
+      "{.arg newdata} names {.val {missing}} not found.",
+      call = call
+    )
+  }
+
+  levels <- object$.ordered_x_levels
+  if (is.null(levels)) {
+    levels <- list()
+  }
+
+  # more informative errors
+  selected <- newdata[, terms, drop = FALSE]
+  for (term in names(levels)) {
+    values <- as.character(selected[[term]])
+    if (anyNA(values)) {
+      cli::cli_abort(
+        "Column {.val {term}} in {.arg newdata} has missing values.",
+        call = call
+      )
+    }
+    unknown <- setdiff(unique(values), levels[[term]])
+    if (length(unknown) > 0L) {
+      cli::cli_abort(
+        paste0(
+          "Column {.val {term}} in {.arg newdata} has unobserved levels ",
+          "{.val {unknown}}."
+        ),
+        call = call
+      )
+    }
+    selected[[term]] <- factor(values, levels = levels[[term]])
+  }
+
+  translated <- ordinalgmifs_x_translate(terms, selected, call = call)
+  res <- translated$matrix[, penalized, drop = FALSE]
+  res <- ordinalgmifs_x_add_zero(res, zero)
+  rownames(res) <- NULL
   res
 }
 
 # derive separate formulae for fit and for prediction
-ordinalgmifs_formula_split <- function(formula, data, penalized) {
+ordinalgmifs_formula_split <- function(formula, data) {
   labels <- attr(stats::terms(formula, data = data), "term.labels")
-  keep <- setdiff(labels, penalized)
   lhs <- paste(
     deparse(formula[[2L]], width.cutoff = 500L),
     collapse = " "
   )
-  rhs <- if (length(keep) == 0L) "1" else paste(keep, collapse = " + ")
+  rhs <- if (length(labels) == 0L) "1" else paste(labels, collapse = " + ")
   env <- environment(formula)
   list(
     formula = stats::as.formula(paste(lhs, "~", rhs), env = env),

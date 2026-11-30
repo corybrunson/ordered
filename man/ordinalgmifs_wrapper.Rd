@@ -3,7 +3,7 @@
 \name{ordinalgmifs_wrapper}
 \alias{ordinalgmifs_wrapper}
 \alias{predict_ordinalgmifs_wrapper}
-\title{Fit wrappers for \code{ordinalgmifs}}
+\title{Fit and prediction wrappers for \code{ordinalgmifs}}
 \usage{
 ordinalgmifs_wrapper(
   formula,
@@ -25,16 +25,18 @@ predict_ordinalgmifs_wrapper(object, newdata, ...)
 \item{data}{The data frame to pass.}
 
 \item{x}{Penalized predictors. \code{NULL}, a character vector of column names in
-\code{data}, or a matrix or data frame with column names.}
+\code{data}, or a matrix or data frame with column names. Factor and character
+columns are expanded to full sets of indicator columns before fitting;
+their generated names are used internally and reused at prediction.}
 
-\item{probability.model}{The odds link function; either a standardized dial
+\item{probability.model}{The odds-link family; either a standardized dial
 value (\code{"cumulative_link"}, \code{"adjacent_categories"}, \code{"stopping_ratio"},
 \code{"stereotype"}) or an \code{ordinalgmifs} native value (\code{"Cumulative"},
 \code{"AdjCategory"}, \code{"ForwardCR"}, \code{"BackwardCR"}, \code{"Stereotype"}).}
 
-\item{link}{The ordinal link function; either a standardized dial value
-(e.g. \code{"logistic"}, \code{"cloglog"}) or an \code{ordinalgmifs} native value (e.g.
-\code{"logit"}, \code{"cloglog"}).}
+\item{link}{The ordinal link function; either a standardized dial value (e.g.
+\code{"logistic"}, \code{"probit"}, \code{"cloglog"}, \code{"loge"}) or an \code{ordinalgmifs}
+native value (e.g. \code{"logit"}, \code{"probit"}, \code{"cloglog"}, \code{"loge"}).}
 
 \item{reverse}{Logical; whether to use the backward rather than forward
 stopping-ratio model. Only compatible with \code{odds_link = "stopping_ratio"}
@@ -45,33 +47,63 @@ and with the \code{probability.model} values \code{"ForwardCR"} and \code{"Backw
 
 \item{model.select}{The model selection rule used during prediction.}
 
-\item{call}{The calling environment.}
+\item{call}{The execution environment of a currently running function.}
+
+\item{object}{A fitted \code{ordinalgmifs} object.}
+
+\item{newdata}{A data frame of predictors.}
 }
 \value{
-\code{ordinalgmifs_wrapper()} returns an object of class \code{ordinalgmifs}.
+\code{ordinalgmifs_wrapper()} returns an object of class \code{ordinalgmifs}
+as returned by \code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs::ordinalgmifs()}}.
 \code{predict_ordinalgmifs_wrapper()} returns a list with predicted class
 probabilities and classes.
 }
 \description{
-These wrappers reorganize arguments into calls to
-\code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs::ordinalgmifs()}} and \code{\link[ordinalgmifs:predict.ordinalgmifs]{ordinalgmifs::predict.ordinalgmifs()}}.
+Fit and predict \code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs}}
+models from parsnip-standard arguments.
 }
 \details{
-The fit wrapper matches standardized argument values used by
-\code{parsnip::ordinal_reg()} to values native to \code{ordinalgmifs} within the
-wrappers. It also stores options required for prediction that cannot be
-accepted by \code{\link[parsnip:predict.model_fit]{parsnip::predict.model_fit()}}.
+The fit wrapper matches standardized \code{ordinal_link}, \code{odds_link},
+and \code{reverse} values to native \code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs::ordinalgmifs()}} arguments and
+stores the penalized predictor names, prediction formula, and other
+properties The prediction wrapper restores these properties and delegates
+to \code{\link[ordinalgmifs:predict.ordinalgmifs]{ordinalgmifs::predict.ordinalgmifs()}} via \code{stats::predict()}.
 
-\strong{NB:} Some combinations of \code{probability.model} and \code{link} are rejected,
-while others warn and continue using the link supported by \code{ordinalgmifs};
-these wrappers do not validate model and link compatibility in advance.
+Predictors in both \code{formula} and \code{x} are removed from \code{x} with a warning.
+If \code{x} is a single penalized column, a constant-zero column is added to
+prevent a native \code{ordinalgmifs()} error; its name is stored and reused at
+prediction.
 
-\strong{NB:} The continuation ratio model family in \code{ordinalgmifs} corresponds to
-the stopping ratio family in \code{VGAM} and in \code{ordinalNet}. Accordingly, while
-the wrapper preserves behavior for the native valuses \code{"ForwardCR"} and
-\code{"BackwardCR"}, it converts the \code{\link[parsnip:ordinal_reg]{parsnip::ordinal_reg()}} value
-\code{"stopping_ratio"} to one of these (depending on \code{reverse}) and errs when
-\code{"continuation_ratio"} is passed. \code{reverse} itself is non-native and errs in
-combination with any other family.
+Some combinations of \code{probability.model} and \code{link} are rejected, while
+others warn and continue with the link supported by \code{ordinalgmifs}; these
+wrappers do not validate model and link compatibility in advance.
+
+The continuation-ratio family in \code{ordinalgmifs} corresponds to the
+stopping-ratio family in \code{VGAM} and \code{ordinalNet}. The wrapper preserves the
+native \code{"ForwardCR"} and \code{"BackwardCR"} values, converts the
+\code{\link[parsnip:ordinal_reg]{parsnip::ordinal_reg()}} value \code{"stopping_ratio"} to one of them based on
+\code{reverse}, and rejects \code{"continuation_ratio"}. \code{reverse} is non-native and
+errs with any other odds link.
+}
+\examples{
+\dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("ordinalgmifs")) withAutoprint(\{ # examplesIf}
+house_data <-
+  MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
+set.seed(34091)
+ho <- sample(nrow(house_data), nrow(house_data) / 100)
+house_train <- house_data[-ho, , drop = FALSE]
+house_test <- house_data[ho, , drop = FALSE]
+# fit wrapper
+( fit <- ordinalgmifs_wrapper(
+  Sat ~ Cont,
+  data = house_train,
+  x = c("Type", "Infl"),
+  probability.model = "stereotype",
+  epsilon = .05
+) )
+# predict wrapper
+predict_ordinalgmifs_wrapper(fit, house_test)
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

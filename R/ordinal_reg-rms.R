@@ -26,7 +26,7 @@
 #'   [rms::orm()]. `predict_lrm_wrapper()` returns the prediction result from
 #'   `object`.
 #'
-#' @examplesIf rlang::is_installed("rms (>= 7.0.0)") && rlang::is_installed("MASS")
+#' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("rms (>= 7.0.0)")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
 #' # fit wrapper

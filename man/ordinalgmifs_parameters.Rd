@@ -15,13 +15,25 @@ An object of S3 parent class \code{param} and primary class \code{qual_param};
 see \code{\link[dials:new_qual_param]{dials::new_qual_param()}}.
 }
 \description{
-The vectors \verb{values_*_ordinalgmifs} extend and restrict the default options
-encoded in \code{\link[dials:values_ordinal_link]{dials::values_ordinal_link}} and \code{\link[dials:values_odds_link]{dials::values_odds_link}} to
-those accepted by \code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs::ordinalgmifs()}}.
+These parameters are auxiliary to ordinal regression models that
+use the \code{ordinalgmifs} engine. They correspond to tuning parameters that
+would be specified using \code{set_engine("ordinalgmifs", ...)}.
+}
+\details{
+The vectors \code{values_odds_link_ordinalgmifs} and
+\code{values_ordinal_link_ordinalgmifs} extend and restrict the \code{odds_link} and
+\code{ordinal_link} dials for \code{\link[parsnip:ordinal_reg]{parsnip::ordinal_reg()}} models using the
+\code{ordinalgmifs} engine.
 }
 \examples{
 values_odds_link_ordinalgmifs
 dials::odds_link(values = values_odds_link_ordinalgmifs)
 values_ordinal_link_ordinalgmifs
 dials::ordinal_link(values = values_ordinal_link_ordinalgmifs)
+
 }
+\seealso{
+\code{\link[dials:odds_link]{dials::odds_link()}}, \code{\link[dials:ordinal_link]{dials::ordinal_link()}}, and
+\code{\link[ordinalgmifs:ordinalgmifs]{ordinalgmifs::ordinalgmifs()}}.
+}
+\keyword{internal}
