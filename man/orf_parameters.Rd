@@ -23,7 +23,7 @@ these values should be in the \emph{transformed units}.}
 provided, the default is used which matches the units used in \code{range}. If
 no transformation, \code{NULL}.}
 
-\item{values}{A logical vector of possible values. See \code{values_ord_metric}.}
+\item{values}{A logical vector of possible values.}
 }
 \value{
 An object of S3 parent class \code{param} and primary class \code{qual_param}
@@ -31,13 +31,13 @@ or \code{quant_param}; see \code{\link[dials:new_qual_param]{dials::new_qual_par
 \code{\link[dials:new_quant_param]{dials::new_quant_param()}}.
 }
 \description{
-These parameters are auxiliary to random forest models that use the
-"orf" engine. They correspond to tuning parameters that would be
+These parameters are auxiliary to random forest models that use
+the \code{orf} engine. They correspond to tuning parameters that would be
 specified using \code{set_engine("orf", ...)}.
 }
 \details{
 These functions generate parameters for \code{\link[parsnip:rand_forest]{parsnip::rand_forest()}}
-models using the \code{"orf"} engine. See \code{?orf::orf()} for more details on
+models using the \code{orf} engine. See \code{\link[orf:orf]{orf::orf()}} for more details on
 the original parameters. These parameters are engine-specific, not general
 to random forest models, so are provided here rather than in \code{dials}.
 \itemize{

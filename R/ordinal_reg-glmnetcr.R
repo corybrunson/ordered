@@ -1,26 +1,35 @@
-#' Predict wrappers for `glmnetcr`
+#' @name predict_glmnetcr_wrapper
 #'
-#' Select predictions at a specific penalty value or a vector of penalty values.
-#' For penalties between path values, linearly interpolate between the
-#' probability matrices at the neighboring steps. For penalties outside the path
-#' range, use the path endpoints.
+#' @title Prediction wrappers for `glmnetcr`
+#'
+#' @description Predict [`glmnetcr`][glmnetcr::glmnetcr] models from
+#'   parsnip-standard arguments.
+#'
 #' @param object A `glmnetcr` object.
 #' @param newx A predictor matrix.
 #' @param type Either `"class"` or `"prob"`.
 #' @param lambda A penalty value or vector at which to predict. If `NULL`, the
 #'   step minimizing `criteria` is used (single penalty only).
+#' @param penalty A numeric vector of penalty values. Overrides the default
+#'   penalty. If `NULL`, the regularization path stored in the model fit is
+#'   used.
 #' @param criteria The criterion by which to select `lambda` within the path
 #'   sequence. Defaults to `"bic"` for consistency with
 #'   [glmnetcr::predict.glmnetcr()]. (NB: This contrasts with
 #'   [predict_ordinalNet_wrapper()].)
-#' @keywords internal
+#'
+#' @details For penalties between path values, predictions linearly interpolate
+#'   between the probability matrices at neighboring steps; penalties outside
+#'   the path range use the path endpoints. When `lambda = NULL`, `criteria`
+#'   selects a step from the fitted path.
+#'
 #' @returns `predict_glmnetcr_wrapper()` returns a character vector of class
 #'   predictions or a matrix of class probabilities.
 #'   `multi_predict_glmnetcr_wrapper()` returns a numeric array with one slice
 #'   per penalty value for class probabilities, or a character matrix with one
 #'   column per penalty value for class predictions.
 #'   Both outputs mimic those of [glmnetcr::predict.glmnetcr()].
-
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("glmnetcr")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -81,6 +90,11 @@
 #'   type = "class",
 #'   lambda = c(.2, .02, .002)
 #' )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname predict_glmnetcr_wrapper
 #' @export
 predict_glmnetcr_wrapper <- function(
   object,
@@ -201,10 +215,8 @@ multi_predict_glmnetcr_wrapper <- function(
 
 # S3 methods for parsnip's model_fit dispatch ----------------------------------
 
-#' @rdname predict_glmnetcr_wrapper
 #' @importFrom parsnip eval_args multi_predict
-#' @param penalty A numeric penalty value. Overrides the penalty stored in the
-#'   model specification.
+#' @rdname predict_glmnetcr_wrapper
 #' @export
 predict._glmnetcr <- function(
   object,
@@ -244,9 +256,6 @@ predict_classprob._glmnetcr <- function(object, new_data, ...) {
 # multi_predict methods --------------------------------------------------------
 
 #' @rdname predict_glmnetcr_wrapper
-#' @param penalty A numeric vector of penalty values. Overrides the default
-#'   penalty. If `NULL`, the regularization path stored in the model fit is
-#'   used.
 #' @export
 multi_predict._glmnetcr <- function(
   object,

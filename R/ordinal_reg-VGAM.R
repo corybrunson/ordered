@@ -1,24 +1,10 @@
-#' Fit wrappers for `VGAM`
+#' @name VGAM_vglm_wrapper
 #'
-#' These wrappers reorganize arguments into proper calls to [VGAM::vglm()] and
-#' [VGAM::vgam()], which specialize to several families of ordinal regression
-#' models. The standardized argument values used by `parsnip::ordinal_reg()` and
-#' `parsnip::gen_additive_mod()` are matched and converted to the values native
-#' to `VGAM` within the wrappers.
+#' @title Fit wrappers for `VGAM`
 #'
-#' The vector `values_ordinal_link_VGAM` extends the default `ordinal_link`
-#' options encoded in [`dials::values_ordinal_link`] to those accepted by
-#' [`VGAM::vglm()`] and [`VGAM::vgam()`].
+#' @description Fit [`vglm`][VGAM::vglm] and [`vgam`][VGAM::vgam] models from
+#'   parsnip-standard arguments.
 #'
-#' The vector `values_threshold_structure_VGAM` extends the default
-#' `threshold_structure` options encoded in
-#' [`dials::values_threshold_structure`] to those accepted by [`VGAM::vglm()`]
-#' and [`VGAM::vgam()`].
-#'
-#' `vgam` prediction with `s()` terms requires a VGAM version later than 1.1-9.
-#' ordered does not yet support the `sm.os()` and `sm.ps()` smoother terms
-#' available to [`VGAM::vgam()`], which `VGAM` recommends instead of `s()` for
-#' certain models; see [`VGAM::vgam()`] (`WARNING` section).
 #' @param formula The formula to pass.
 #' @param data The data frame to pass.
 #' @param family The odds link function; either a standardized dial value
@@ -35,24 +21,42 @@
 #'   the standardized `threshold_structure` argument (see
 #'   [dials::threshold_structure()]).
 #' @param ... Additional arguments to pass.
-#' @details Note that `VGAM::vglm()` and `VGAM::vgam()` treat the rows of `data`
-#'   as the units of observation: Compressed `data` with one row per predictor
-#'   set will be understood as having a multinomial-valued outcome; only
-#'   expanded data with one row per case will be understood as having a
-#'   single-valued ordinal outcome. (This divide cannot be bridged by passing a
-#'   column of counts to the `weights` argument.) These wrappers require a
-#'   single ordinal outcome column and therefore do not accept the convenient
-#'   `cbind(y1, y2, ...) ~ x1 + x2 + ...` encoding commonly used in `VGAM`.
-#' @keywords internal
+#'
+#' @details The wrappers match standardized argument values to native `VGAM`
+#'   values before calling [VGAM::vglm()] and [VGAM::vgam()].
+#'
+#' The vector `values_ordinal_link_VGAM` extends the default
+#'   `ordinal_link` options encoded in [`dials::values_ordinal_link`] to those
+#'   accepted by [`VGAM::vglm()`] and [`VGAM::vgam()`].
+#'
+#' The vector `values_threshold_structure_VGAM` extends the default
+#' `threshold_structure` options encoded in
+#' [`dials::values_threshold_structure`] to those accepted by [`VGAM::vglm()`]
+#' and [`VGAM::vgam()`].
+#'
+#' `vgam` prediction with `s()` terms requires a VGAM version later than 1.1-9.
+#' ordered does not yet support the `sm.os()` and `sm.ps()` smoother terms
+#' available to [`VGAM::vgam()`], which `VGAM` recommends instead of `s()` for
+#' certain models; see [`VGAM::vgam()`] ("WARNING" section).
+#'
+#' Note that `VGAM::vglm()` and `VGAM::vgam()` treat the rows of `data` as the
+#' units of observation: Compressed `data` with one row per predictor set will
+#' be understood as having a multinomial-valued outcome; only expanded data
+#' with one row per case will be understood as having a single-valued ordinal
+#' outcome. (This divide cannot be bridged by passing a column of counts to
+#' the `weights` argument.) These wrappers require a single ordinal outcome
+#' column and therefore do not accept the convenient
+#' `cbind(y1, y2, ...) ~ x1 + x2 + ...` encoding commonly used in `VGAM`.
+#'
 #' @returns An object of S3 parent class `VGAM` and primary classes `vglm` or
 #'   `vgam` as returned by [VGAM::vglm()] and [VGAM::vgam()].
+#'
 #' @examples
 #' values_ordinal_link_VGAM
 #' dials::ordinal_link(values = values_ordinal_link_VGAM)
 #' values_threshold_structure_VGAM
 #' dials::threshold_structure(values = values_threshold_structure_VGAM)
 #'
-
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("VGAM")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -122,6 +126,11 @@
 #' ) )
 #'
 #' }#VGAM>1.1-9
+#'
+#' @keywords internal
+NULL
+
+#' @rdname VGAM_vglm_wrapper
 #' @export
 VGAM_vglm_wrapper <- function(
   formula,

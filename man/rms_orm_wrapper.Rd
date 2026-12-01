@@ -3,7 +3,7 @@
 \name{rms_orm_wrapper}
 \alias{rms_orm_wrapper}
 \alias{predict_lrm_wrapper}
-\title{Fit and predict wrappers for \code{lrm} and \code{orm}}
+\title{Fit and prediction helpers for \code{rms} engines \code{lrm} and \code{orm}}
 \usage{
 rms_orm_wrapper(formula, data, weights = NULL, ..., call = rlang::caller_env())
 
@@ -28,16 +28,21 @@ predict_lrm_wrapper(object, newdata, type, ...)
 }
 \value{
 \code{rms_orm_wrapper()} returns an object of class \code{orm} as returned by
-\code{\link[rms:orm]{rms::orm()}}. \code{predict_lrm_wrapper()} returns the result of
-\code{\link[stats:predict]{stats::predict()}} dispatched on \code{object}.
+\code{\link[rms:orm]{rms::orm()}}. \code{predict_lrm_wrapper()} returns the prediction result from
+\code{object}.
 }
 \description{
-\code{rms::orm()} did not support case weights or \code{penalty} before version 7.0-0.
-The fit wrapper errs or warns informatively when either is requested from an
-older version. Both \code{rms::lrm()} and \code{rms::orm()} use \code{\link[rms:predictrms]{rms::predictrms()}}
-internally, which does not accept tibble inputs. The predict wrapper ensures
-that \code{newdata} is converted to a plain data frame before the S3 method is
-dispatched.
+Fit and predict \code{\link[rms:lrm]{lrm}} and \code{\link[rms:orm]{orm}} models
+from parsnip-standard arguments.
+}
+\details{
+The \code{lrm} engine calls \code{\link[rms:lrm]{rms::lrm()}} directly, while the \code{orm} engine
+calls \code{rms_orm_wrapper()}. \code{rms::orm()} did not support case weights or
+\code{penalty} before version 7.0-0; the fit wrapper errors or warns when either
+is requested from an older version. Both \code{rms::lrm()} and \code{rms::orm()} use
+\code{\link[rms:predictrms]{rms::predictrms()}} internally, which does not accept tibble inputs;
+\code{predict_lrm_wrapper()} converts \code{newdata} to a plain data frame before the
+S3 method is dispatched.
 }
 \examples{
 \dontshow{if (rlang::is_installed("rms (>= 7.0.0)") && rlang::is_installed("MASS")) withAutoprint(\{ # examplesIf}

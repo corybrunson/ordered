@@ -1,15 +1,21 @@
-#' Fit wrapper for `rpartScore`
+#' @name rpartScore_wrapper
 #'
-#' A wrapper is used because the model interface requires the response variable
-#' to be numeric rather than ordered or factor; the wrapper edits the input
-#' `data` accordingly.
+#' @title Fit wrapper for `rpartScore`
+#'
+#' @description Fit [`rpartScore`][rpartScore::rpartScore] models from
+#'   parsnip-standard arguments.
+#'
 #' @param formula The formula to pass.
 #' @param data The data frame to pass.
 #' @param ... Additional arguments to pass.
-#' @keywords internal
+#'
+#' @details The wrapper converts an ordered or factor response in `data` to
+#'   integer before calling [rpartScore::rpartScore()], which requires a
+#'   numeric response.
+#'
 #' @returns An object of S3 class `rpart` as returned by
 #'   [rpartScore::rpartScore()].
-
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("rpartScore")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -24,6 +30,11 @@
 #'   formula = Sat ~ Infl + Type + Cont,
 #'   data = house_data
 #' ) )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname rpartScore_wrapper
 #' @export
 rpartScore_wrapper <- function(formula, data, ...) {
   rlang::check_installed("rpartScore")

@@ -8,7 +8,7 @@
 \alias{predict_raw._ordinalNet}
 \alias{predict_classprob._ordinalNet}
 \alias{predict_class._ordinalNet}
-\title{Fit and predict wrappers for \code{ordinalNet}}
+\title{Fit and prediction wrappers for \code{ordinalNet}}
 \usage{
 ordinalNet_wrapper(
   x,
@@ -95,10 +95,16 @@ An object of S3 class \code{ordinalNet} as returned by
 returned by \code{\link[ordinalNet:predict.ordinalNet]{ordinalNet::predict.ordinalNet}}\verb{()}.
 }
 \description{
-The fit wrapper restructures case weights and reorganizes arguments into a
-call to \code{\link[ordinalNet:ordinalNet]{ordinalNet::ordinalNet()}}. The prediction wrapper interpolates
-between fitted penalties to enable submodel prediction at specified
-penalties.
+Fit and predict \code{\link[ordinalNet:ordinalNet]{ordinalNet}}
+models from parsnip-standard arguments.
+}
+\details{
+The fit wrapper matches standardized \code{family}, \code{link}, and
+\code{parallel_reg} values to native \code{\link[ordinalNet:ordinalNet]{ordinalNet::ordinalNet()}} arguments and
+restructures weighted outcomes as multinomial indicator matrices. The
+prediction wrappers interpolate between fitted penalties so that
+\code{multi_predict()} can evaluate arbitrary penalty values and use the path
+endpoints outside the fitted range.
 }
 \examples{
 \dontshow{if (rlang::is_installed("MASS") && rlang::is_installed("ordinalNet")) withAutoprint(\{ # examplesIf}

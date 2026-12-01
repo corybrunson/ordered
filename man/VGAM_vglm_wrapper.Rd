@@ -62,16 +62,16 @@ An object of S3 parent class \code{VGAM} and primary classes \code{vglm} or
 \code{vgam} as returned by \code{\link[VGAM:vglm]{VGAM::vglm()}} and \code{\link[VGAM:vgam]{VGAM::vgam()}}.
 }
 \description{
-These wrappers reorganize arguments into proper calls to \code{\link[VGAM:vglm]{VGAM::vglm()}} and
-\code{\link[VGAM:vgam]{VGAM::vgam()}}, which specialize to several families of ordinal regression
-models. The standardized argument values used by \code{parsnip::ordinal_reg()} and
-\code{parsnip::gen_additive_mod()} are matched and converted to the values native
-to \code{VGAM} within the wrappers.
+Fit \code{\link[VGAM:vglm]{vglm}} and \code{\link[VGAM:vgam]{vgam}} models from
+parsnip-standard arguments.
 }
 \details{
-The vector \code{values_ordinal_link_VGAM} extends the default \code{ordinal_link}
-options encoded in \code{\link[dials:values_ordinal_link]{dials::values_ordinal_link}} to those accepted by
-\code{\link[VGAM:vglm]{VGAM::vglm()}} and \code{\link[VGAM:vgam]{VGAM::vgam()}}.
+The wrappers match standardized argument values to native \code{VGAM}
+values before calling \code{\link[VGAM:vglm]{VGAM::vglm()}} and \code{\link[VGAM:vgam]{VGAM::vgam()}}.
+
+The vector \code{values_ordinal_link_VGAM} extends the default
+\code{ordinal_link} options encoded in \code{\link[dials:values_ordinal_link]{dials::values_ordinal_link}} to those
+accepted by \code{\link[VGAM:vglm]{VGAM::vglm()}} and \code{\link[VGAM:vgam]{VGAM::vgam()}}.
 
 The vector \code{values_threshold_structure_VGAM} extends the default
 \code{threshold_structure} options encoded in
@@ -81,15 +81,15 @@ and \code{\link[VGAM:vgam]{VGAM::vgam()}}.
 \code{vgam} prediction with \code{s()} terms requires a VGAM version later than 1.1-9.
 ordered does not yet support the \code{sm.os()} and \code{sm.ps()} smoother terms
 available to \code{\link[VGAM:vgam]{VGAM::vgam()}}, which \code{VGAM} recommends instead of \code{s()} for
-certain models; see \code{\link[VGAM:vgam]{VGAM::vgam()}} (\code{WARNING} section).
+certain models; see \code{\link[VGAM:vgam]{VGAM::vgam()}} ("WARNING" section).
 
-Note that \code{VGAM::vglm()} and \code{VGAM::vgam()} treat the rows of \code{data}
-as the units of observation: Compressed \code{data} with one row per predictor
-set will be understood as having a multinomial-valued outcome; only
-expanded data with one row per case will be understood as having a
-single-valued ordinal outcome. (This divide cannot be bridged by passing a
-column of counts to the \code{weights} argument.) These wrappers require a
-single ordinal outcome column and therefore do not accept the convenient
+Note that \code{VGAM::vglm()} and \code{VGAM::vgam()} treat the rows of \code{data} as the
+units of observation: Compressed \code{data} with one row per predictor set will
+be understood as having a multinomial-valued outcome; only expanded data
+with one row per case will be understood as having a single-valued ordinal
+outcome. (This divide cannot be bridged by passing a column of counts to
+the \code{weights} argument.) These wrappers require a single ordinal outcome
+column and therefore do not accept the convenient
 \code{cbind(y1, y2, ...) ~ x1 + x2 + ...} encoding commonly used in \code{VGAM}.
 }
 \examples{

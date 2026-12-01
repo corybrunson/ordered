@@ -1,9 +1,10 @@
-#' Fit and predict wrappers for `ordinalNet`
+#' @name ordinalNet_wrapper
 #'
-#' The fit wrapper restructures case weights and reorganizes arguments into a
-#' call to [ordinalNet::ordinalNet()]. The prediction wrapper interpolates
-#' between fitted penalties to enable submodel prediction at specified
-#' penalties.
+#' @title Fit and prediction wrappers for `ordinalNet`
+#'
+#' @description Fit and predict [`ordinalNet`][ordinalNet::ordinalNet]
+#'   models from parsnip-standard arguments.
+#'
 #' @param x The predictor data.
 #' @param y The outcome vector.
 #' @param weights An optional numeric vector of case weights. When provided, the
@@ -22,12 +23,20 @@
 #' @param nonparallelTerms Logical; whether to use non-parallel terms.
 #' @param parallelPenaltyFactor Numeric; scale factor applied to the penalty on
 #'   parallel terms. Errs when used without parallel terms.
+#' @param penalty A numeric vector of penalty values.
 #' @param ... Additional arguments to pass.
-#' @keywords internal
+#'
+#' @details The fit wrapper matches standardized `family`, `link`, and
+#'   `parallel_reg` values to native [ordinalNet::ordinalNet()] arguments and
+#'   restructures weighted outcomes as multinomial indicator matrices. The
+#'   prediction wrappers interpolate between fitted penalties so that
+#'   `multi_predict()` can evaluate arbitrary penalty values and use the path
+#'   endpoints outside the fitted range.
+#'
 #' @returns An object of S3 class `ordinalNet` as returned by
 #'   [ordinalNet::ordinalNet()], or a vector or matrix of predictions as
 #'   returned by [`ordinalNet::predict.ordinalNet`]`()`.
-
+#'
 #' @examplesIf rlang::is_installed("MASS") && rlang::is_installed("ordinalNet")
 #' house_data <-
 #'   MASS::housing[rep(seq(nrow(MASS::housing)), MASS::housing$Freq), -5]
@@ -73,6 +82,11 @@
 #'   type = "prob",
 #'   lambda = .01
 #' )
+#'
+#' @keywords internal
+NULL
+
+#' @rdname ordinalNet_wrapper
 #' @export
 ordinalNet_wrapper <- function(
   x,
@@ -276,7 +290,6 @@ approx_prediction_row <- function(values, adjacent, penalty) {
 
 #' @importFrom stats approx as.formula coef predict
 #' @importFrom parsnip eval_args predict_raw multi_predict
-#' @param penalty A numeric vector of penalty values.
 
 #' @rdname ordinalNet_wrapper
 #' @export
