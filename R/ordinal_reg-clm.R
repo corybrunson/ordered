@@ -167,3 +167,24 @@ predict_clm_pre <- function(new_data, object) {
   }
   new_data
 }
+
+predict_clm_confint_post <- function(x, object) {
+  lvl <- object$lvl
+  bounds <- vector("list", 2L * length(lvl))
+  for (i in seq_along(lvl)) {
+    bounds[[2L * i - 1L]] <- unname(x$lwr[, i])
+    bounds[[2L * i]] <- unname(x$upr[, i])
+  }
+  names(bounds) <- c(
+    rbind(paste0(".pred_lower_", lvl), paste0(".pred_upper_", lvl))
+  )
+  res <- tibble::as_tibble(bounds)
+
+  if (isTRUE(object$spec$method$pred$conf_int$extras$std_error)) {
+    errors <- lapply(seq_along(lvl), function(i) unname(x$se.fit[, i]))
+    names(errors) <- paste0(".std_error_", lvl)
+    res <- tibble::as_tibble(c(bounds, errors))
+  }
+
+  res
+}

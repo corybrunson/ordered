@@ -865,6 +865,26 @@ make_ordinal_reg_clm <- function() {
       )
     )
   )
+
+  parsnip::set_pred(
+    model = "ordinal_reg",
+    eng = "clm",
+    mode = "classification",
+    type = "conf_int",
+    value = list(
+      pre = predict_clm_pre,
+      post = predict_clm_confint_post,
+      func = c(fun = "predict"),
+      args = list(
+        object = quote(object$fit),
+        newdata = quote(new_data),
+        type = "prob",
+        se.fit = TRUE,
+        interval = TRUE,
+        level = quote(level)
+      )
+    )
+  )
 }
 
 # nocov end
