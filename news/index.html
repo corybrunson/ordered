@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ordered</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -42,6 +42,11 @@
       <small>Source: <a href="https://github.com/corybrunson/ordered/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.2.2" id="ordered-022">ordered 0.2.2<a class="anchor" aria-label="anchor" href="#ordered-022"></a></h2>
+<p>Similar to the previous patch, this patch coarsens the equality tests for original and parsnip <code>glmnetcr</code> model fits.</p>
+<p>An expected warning from the <code>orm</code> engine is not thrown in the upcoming <code>rms</code> version <code>8.3-0</code>; in anticipation, the fits are warning-suppressed. To more faithfully expose issues to the user, warning suppression is removed from the <code>rms</code> and <code>VGAM</code> wrappers.</p>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.2.1" id="ordered-021">ordered 0.2.1<a class="anchor" aria-label="anchor" href="#ordered-021"></a></h2><p class="text-muted">CRAN release: 2026-11-23</p>
 <p>Despite seed-setting, some <code>ordinalNet</code> model fits (on some systems) initialize penalty paths differently. This patch modifies two unit tests of these fits by omitting metadata equality checks and reducing the precision of path comparisons.</p>
