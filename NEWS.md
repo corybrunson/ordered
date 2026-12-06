@@ -1,3 +1,10 @@
+# ordered 0.2.2
+
+Similar to the previous patch, this patch coarsens the equality tests for original and parsnip `glmnetcr` model fits.
+
+An expected warning from the `orm` engine is not thrown in the upcoming `rms` version `8.3-0`; in anticipation, the fits are warning-suppressed.
+To more faithfully expose issues to the user, warning suppression is removed from the `rms` and `VGAM` wrappers.
+
 # ordered 0.2.1
 
 Despite seed-setting, some `ordinalNet` model fits (on some systems) initialize penalty paths differently.
