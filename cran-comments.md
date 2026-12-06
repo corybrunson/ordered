@@ -1,9 +1,12 @@
+## Patch
+
+A previous patch resulted in new CRAN errors.
+This patch attempts to resolve them,
+while also anticipating a change in behavior in {rms} (version 8.3-0)
+brought to my attention by the maintainer.
+
 ## Checks and environments
 
-* local OS X, R 4.2.3
-  * `devtools::check()`
-  * `devtools::check(env_vars = c('_R_CHECK_DEPENDS_ONLY_' = "true"))`
-  * `devtools::check(manual = TRUE, remote = TRUE)`
 * local OS X, R 4.5.2
   * `devtools::check()`
   * `devtools::check(env_vars = c('_R_CHECK_DEPENDS_ONLY_' = "true"))`
@@ -15,24 +18,6 @@
 
 ## Check results
 
-* The following words were flagged but are correctly spelled:
-  Galimberti
-  Hanlon
-  Hornung
-  Maso
-  Rathouz
-  Soffritti
-  Wurm
-
 * Occasionally my computers could not verify the current time.
 
 No ERRORs, WARNINGs, or other NOTEs obtained.
-
-## Context
-
-This package was developed in coordination with the following upgrades to other packages:
-* {parsnip} 1.5.0
-  * https://github.com/tidymodels/parsnip/issues/1298
-  * https://github.com/tidymodels/parsnip/pull/1346
-* {dials} 1.4.3
-  * https://github.com/tidymodels/dials/pull/435
