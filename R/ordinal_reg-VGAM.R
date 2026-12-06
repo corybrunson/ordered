@@ -184,7 +184,7 @@ VGAM_vglm_wrapper <- function(
     family = family_call,
     ...
   )
-  suppressWarnings(rlang::eval_tidy(cl))
+  rlang::eval_tidy(cl)
 }
 
 #' @rdname VGAM_vglm_wrapper
@@ -238,7 +238,7 @@ VGAM_vgam_wrapper <- function(
     family = family_call,
     ...
   )
-  suppressWarnings(rlang::eval_tidy(cl))
+  rlang::eval_tidy(cl)
 }
 
 # The extended dial values are built directly from `dials::values_*` so

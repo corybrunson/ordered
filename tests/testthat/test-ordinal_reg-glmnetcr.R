@@ -24,7 +24,7 @@ test_that("model object (penalty path from original to tidy)", {
   )
 
   tidy_spec <- ordinal_reg(penalty = 0.01) |>
-    set_engine("glmnetcr", path_values = !!orig_fit$lambda)
+    set_engine("glmnetcr", path_values = !! orig_fit$lambda)
 
   set.seed(seed)
   tidy_fit <- fit(tidy_spec, Sat ~ Type + Infl + Cont, data = house_sub)
@@ -59,7 +59,7 @@ test_that("model object (penalty path from original to tidy)", {
   )
 
   tidy_spec <- ordinal_reg(penalty = 0.01, mixture = .5) |>
-    set_engine("glmnetcr", method = "forward", path_values = !!orig_fit$lambda)
+    set_engine("glmnetcr", method = "forward", path_values = !! orig_fit$lambda)
 
   set.seed(seed)
   tidy_fit <- fit(tidy_spec, Sat ~ Type + Infl + Cont, data = house_sub)
@@ -186,7 +186,7 @@ test_that("case weights", {
   )
 
   tidy_spec <- ordinal_reg(penalty = 1) |>
-    set_engine("glmnetcr", path_values = !!orig_fit$lambda)
+    set_engine("glmnetcr", path_values = !! orig_fit$lambda)
   set.seed(seed)
   tidy_fit <- fit(
     tidy_spec,

@@ -21,11 +21,11 @@ test_that("model object", {
     set_engine("vgam") |>
     set_mode("classification")
   set.seed(seed)
-  tidy_fit <- fit(
+  tidy_fit <- suppressWarnings(fit(
     tidy_spec,
     class ~ mol_weight + volume + ClogP,
     data = caco_train
-  )
+  ))
 
   skip_slots <- c("call", "misc")
   for (s in setdiff(slotNames(orig_fit), skip_slots)) {
@@ -51,11 +51,11 @@ test_that("model object", {
     set_mode("classification") |>
     set_args(link = "probit", family = "continuation_ratio")
   set.seed(seed)
-  tidy_fit <- fit(
+  tidy_fit <- suppressWarnings(fit(
     tidy_spec,
     class ~ s(mol_weight) + volume + ClogP,
     data = caco_train
-  )
+  ))
 
   skip_slots <- c("call", "misc")
   for (s in setdiff(slotNames(orig_fit), skip_slots)) {
