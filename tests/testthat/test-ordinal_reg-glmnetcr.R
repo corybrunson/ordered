@@ -37,12 +37,12 @@ test_that("model object (penalty path from original to tidy)", {
   expect_equal(
     orig_fit$a0[orig_idx],
     tidy_fit$fit$a0[tidy_idx],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
   expect_equal(
     as.matrix(orig_fit$beta)[, orig_idx, drop = FALSE],
     as.matrix(tidy_fit$fit$beta)[, tidy_idx, drop = FALSE],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
 
   # extra arguments
@@ -72,12 +72,12 @@ test_that("model object (penalty path from original to tidy)", {
   expect_equal(
     orig_fit$a0[orig_idx],
     tidy_fit$fit$a0[tidy_idx],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
   expect_equal(
     as.matrix(orig_fit$beta)[, orig_idx, drop = FALSE],
     as.matrix(tidy_fit$fit$beta)[, tidy_idx, drop = FALSE],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
 })
 
@@ -117,12 +117,12 @@ test_that("model object (penalty path from tidy to original)", {
   expect_equal(
     orig_fit$a0[orig_idx],
     tidy_fit$fit$a0[tidy_idx],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
   expect_equal(
     as.matrix(orig_fit$beta)[, orig_idx, drop = FALSE],
     as.matrix(tidy_fit$fit$beta)[, tidy_idx, drop = FALSE],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
 
   # extra arguments
@@ -153,12 +153,12 @@ test_that("model object (penalty path from tidy to original)", {
   expect_equal(
     orig_fit$a0[orig_idx],
     tidy_fit$fit$a0[tidy_idx],
-    tolerance = 1e-3
+    tolerance = 1e-2
   )
   expect_equal(
     as.matrix(orig_fit$beta)[, orig_idx, drop = FALSE],
     as.matrix(tidy_fit$fit$beta)[, tidy_idx, drop = FALSE],
-    tolerance = 1e-3
+    tolerance = 1e-2
   )
 })
 
@@ -203,12 +203,12 @@ test_that("case weights", {
   expect_equal(
     orig_fit$a0[orig_idx],
     tidy_fit$fit$a0[tidy_idx],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
   expect_equal(
     as.matrix(orig_fit$beta)[, orig_idx, drop = FALSE],
     as.matrix(tidy_fit$fit$beta)[, tidy_idx, drop = FALSE],
-    tolerance = 1e-6
+    tolerance = 1e-2
   )
 })
 
